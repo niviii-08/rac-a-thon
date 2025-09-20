@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Blood Request - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .emergency-header {
+            text-align: center;
+            color: white;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .emergency-header::before {
+            content: '🚨';
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .emergency-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.5; }
+        }
+
+        .emergency-form-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 3px solid #ff6b6b;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.3);
+        }
+
+        .urgency-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .urgency-indicator::before {
+            content: '⚡';
+            font-size: 2rem;
+            animation: flash 1s infinite;
+        }
+
+        @keyframes flash {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+
+        .emergency-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #ff6b6b;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ee5a52;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+            background: white;
+        }
+
+        .blood-type-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .blood-type-option {
+            position: relative;
+        }
+
+        .blood-type-option input[type="radio"] {
+            display: none;
+        }
+
+        .blood-type-label {
+            display: block;
+            padding: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .blood-type-option input[type="radio"]:checked + .blood-type-label {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ee5a52;
+            transform: scale(1.05);
+        }
+
+        .urgency-levels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .urgency-option input[type="radio"] {
+            display: none;
+        }
+
+        .urgency-label {
+            display: block;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .urgency-critical .urgency-label {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+        }
+
+        .urgency-urgent .urgency-label {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: #f59e0b;
+        }
+
+        .urgency-routine .urgency-label {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: #22c55e;
+        }
+
+        .urgency-option input[type="radio"]:checked + .urgency-label {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .urgency-critical input[type="radio"]:checked + .urgency-label {
+            background: #ff6b6b;
+            color: white;
+            border-color: #ee5a52;
+        }
+
+        .urgency-urgent input[type="radio"]:checked + .urgency-label {
+            background: #f59e0b;
+            color: white;
+            border-color: #d97706;
+        }
+
+        .urgency-routine input[type="radio"]:checked + .urgency-label {
+            background: #22c55e;
+            color: white;
+            border-color: #16a34a;
+        }
+
+        .emergency-submit {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            border: none;
+            padding: 1.5rem 3rem;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .emergency-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .emergency-submit:hover::before {
+            left: 100%;
+        }
+
+        .active-requests-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .request-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .request-urgency {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .urgency-critical-badge {
+            background: #ff6b6b;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .urgency-urgent-badge {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .urgency-routine-badge {
+            background: #22c55e;
+            color: white;
+        }
+
+        .request-details {
+            margin: 1rem 0;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blood-type-needed {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ff6b6b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .request-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-respond {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-respond:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-share {
+            background: transparent;
+            color: #ff6b6b;
+            border: 2px solid #ff6b6b;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-share:hover {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.emergency {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            animation: shake 0.5s ease-in-out 3;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .contacted-donors {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .donor-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contacted-donor {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .donor-status {
+            color: #48bb78;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .emergency-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .emergency-form {
+                grid-template-columns: 1fr;
+            }
+
+            .blood-type-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .urgency-levels {
+                grid-template-columns: 1fr;
+            }
+
+            .requests-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">BloodConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-donors.html">Find Donors</a></li>
+                <li><a href="blood-banks.html">Blood Banks</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="emergency.html" class="active">Emergency</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="emergency-header">
+                <h1>EMERGENCY BLOOD REQUEST</h1>
+                <p style="font-size: 1.3rem; opacity: 0.9;">Every second counts - Request blood immediately</p>
+            </div>
+
+            <!-- Emergency Request Form -->
+            <section class="emergency-form-section">
+                <div class="urgency-indicator">
+                    CRITICAL: Emergency blood needed - Immediate response required
+                </div>
+                
+                <h2 style="color: #333; margin-bottom: 2rem; text-align: center;">Submit Emergency Blood Request</h2>
+                
+                <div class="emergency-form">
+                    <div class="form-group">
+                        <label>👤 Patient Name *</label>
+                        <input type="text" id="patient-name" placeholder="Enter patient's full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📞 Emergency Contact *</label>
+                        <input type="tel" id="contact-phone" placeholder="+91-XXXXXXXXXX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🏥 Hospital/Location *</label>
+                        <input type="text" id="hospital-name" placeholder="Enter hospital name and address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>👨‍⚕️ Doctor/Contact Person *</label>
+                        <input type="text" id="doctor-name" placeholder="Doctor's name or emergency contact" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>🩸 Blood Type Needed *</label>
+                        <div class="blood-type-grid">
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-a-pos" name="blood-type" value="A+">
+                                <label for="blood-a-pos" class="blood-type-label">A+</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-a-neg" name="blood-type" value="A-">
+                                <label for="blood-a-neg" class="blood-type-label">A-</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-b-pos" name="blood-type" value="B+">
+                                <label for="blood-b-pos" class="blood-type-label">B+</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-b-neg" name="blood-type" value="B-">
+                                <label for="blood-b-neg" class="blood-type-label">B-</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-ab-pos" name="blood-type" value="AB+">
+                                <label for="blood-ab-pos" class="blood-type-label">AB+</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-ab-neg" name="blood-type" value="AB-">
+                                <label for="blood-ab-neg" class="blood-type-label">AB-</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-o-pos" name="blood-type" value="O+">
+                                <label for="blood-o-pos" class="blood-type-label">O+</label>
+                            </div>
+                            <div class="blood-type-option">
+                                <input type="radio" id="blood-o-neg" name="blood-type" value="O-">
+                                <label for="blood-o-neg" class="blood-type-label">O-</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🩸 Units Needed</label>
+                        <select id="units-needed">
+                            <option value="1">1 Unit</option>
+                            <option value="2">2 Units</option>
+                            <option value="3">3 Units</option>
+                            <option value="4">4 Units</option>
+                            <option value="5+">5+ Units</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>⚡ Urgency Level *</label>
+                        <div class="urgency-levels">
+                            <div class="urgency-option urgency-critical">
+                                <input type="radio" id="critical" name="urgency" value="critical">
+                                <label for="critical" class="urgency-label">
+                                    🚨 CRITICAL<br>
+                                    <small>Immediate</small>
+                                </label>
+                            </div>
+                            <div class="urgency-option urgency-urgent">
+                                <input type="radio" id="urgent" name="urgency" value="urgent">
+                                <label for="urgent" class="urgency-label">
+                                    ⚠️ URGENT<br>
+                                    <small>Within 6 hours</small>
+                                </label>
+                            </div>
+                            <div class="urgency-option urgency-routine">
+                                <input type="radio" id="routine" name="urgency" value="routine">
+                                <label for="routine" class="urgency-label">
+                                    📋 ROUTINE<br>
+                                    <small>Within 24 hours</small>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label>📝 Additional Details</label>
+                        <textarea id="additional-details" rows="4" placeholder="Medical condition, surgery details, or any other relevant information..."></textarea>
+                    </div>
+                </div>
+                
+                <button class="emergency-submit" onclick="submitEmergencyRequest()">
+                    🚨 SEND EMERGENCY REQUEST
+                    <span id="submit-loading" class="loading" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Contacted Donors Section -->
+            <section id="contacted-donors-section" class="contacted-donors">
+                <h3 style="color: #333; margin-bottom: 1rem;">✅ Donors Contacted</h3>
+                <div id="contacted-donors-list" class="donor-list"></div>
+            </section>
+
+            <!-- Active Emergency Requests -->
+            <section class="active-requests-section">
+                <h2 style="color: #333; margin-bottom: 1rem; text-align: center;">Active Emergency Requests</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                    Help save lives - Respond to these urgent requests
+                </p>
+                
+                <div id="emergency-requests" class="requests-grid">
+                    <!-- Sample emergency requests -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script>
+        // Donor database from file 1
+        const donorDatabase = [
+            {
+                name: "Anand Murugan",
+                bloodType: "B+",
+                phone: "919787209400",
+                age: 34,
+                gender: "Male",
+                location: "Peelamedu",
+                distance: "3.5 km",
+                lastDonation: "2 months ago",
+                totalDonations: "11 times",
+                status: "available"
+            },
+            {
+                name: "Sathya Kumar",
+                bloodType: "AB-",
+                phone: "917708624230",
+                age: 29,
+                gender: "Male",
+                location: "Singanallur",
+                distance: "4.2 km",
+                lastDonation: "5 months ago",
+                totalDonations: "6 times",
+                status: "available"
+            },
+            {
+                name: "Meera Jain",
+                bloodType: "O+",
+                phone: "919894106562",
+                age: 26,
+                gender: "Female",
+                location: "Saibaba Colony",
+                distance: "2.1 km",
+                lastDonation: "3 months ago",
+                totalDonations: "9 times",
+                status: "available"
+            },
+            {
+                name: "Rajesh Sharma",
+                bloodType: "A+",
+                phone: "919486236369",
+                age: 32,
+                gender: "Male",
+                location: "RS Puram",
+                distance: "1.2 km",
+                lastDonation: "4 months ago",
+                totalDonations: "8 times",
+                status: "available"
+            },
+            {
+                name: "Priya Krishnan",
+                bloodType: "O-",
+                phone: "916369365611",
+                age: 28,
+                gender: "Female",
+                location: "Gandhipuram",
+                distance: "2.8 km",
+                lastDonation: "6 months ago",
+                totalDonations: "12 times",
+                status: "available"
+            }
+        ];
+
+        // Blood compatibility mapping
+        const bloodCompatibility = {
+            "A+": ["A+", "A-", "O+", "O-"],
+            "A-": ["A-", "O-"],
+            "B+": ["B+", "B-", "O+", "O-"],
+            "B-": ["B-", "O-"],
+            "AB+": ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"], // Universal recipient
+            "AB-": ["A-", "B-", "AB-", "O-"],
+            "O+": ["O+", "O-"],
+            "O-": ["O-"] // Universal donor
+        };
+
+        // Sample emergency requests data
+        const emergencyRequests = [
+            {
+                id: 1,
+                patientName: "Ravi Kumar",
+                bloodType: "O-",
+                urgency: "critical",
+                hospital: "Coimbatore Medical College",
+                location: "Race Course Road",
+                timePosted: "15 minutes ago",
+                unitsNeeded: 3,
+                contact: "+91-9876543210",
+                condition: "Accident victim, massive blood loss"
+            },
+            {
+                id: 2,
+                patientName: "Priya Sharma",
+                bloodType: "A+",
+                urgency: "urgent",
+                hospital: "Ganga Hospital",
+                location: "Mettupalayam Road",
+                timePosted: "2 hours ago",
+                unitsNeeded: 2,
+                contact: "+91-9876543211",
+                condition: "Surgery complications"
+            },
+            {
+                id: 3,
+                patientName: "Child Patient",
+                bloodType: "B-",
+                urgency: "critical",
+                hospital: "KMC Hospital",
+                location: "Avanashi Road",
+                timePosted: "45 minutes ago",
+                unitsNeeded: 1,
+                contact: "+91-9876543212",
+                condition: "Pediatric emergency"
+            }
+        ];
+
+        function findCompatibleDonors(neededBloodType) {
+            const compatibleTypes = bloodCompatibility[neededBloodType] || [neededBloodType];
+            return donorDatabase.filter(donor => 
+                compatibleTypes.includes(donor.bloodType) && 
+                donor.status === "available"
+            );
+        }
+
+        function contactDonorForEmergency(donor, patientName, bloodType, hospitalName, urgency) {
+            let urgencyText = urgency === 'critical' ? '🚨 CRITICAL EMERGENCY' : 
+                             urgency === 'urgent' ? '⚠️ URGENT REQUEST' : '📋 BLOOD NEEDED';
+            
+            const message = `${urgencyText}
+
+Hi ${donor.name}! 
+
+We have an emergency blood requirement at ${hospitalName}.
+
+Patient: ${patientName}
+Blood Type Needed: ${bloodType}
+Urgency Level: ${urgency.toUpperCase()}
+
+Your blood type (${donor.bloodType}) is compatible and can help save a life!
+
+Please contact the hospital IMMEDIATELY if you can donate:
+${hospitalName}
+
+Can you help us save a life today?
+
+Thank you for being a registered blood donor!
+- BloodConnect Emergency Team`;
+
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${donor.phone}?text=${encodedMessage}`;
+            
+            // Open WhatsApp in new tab/window
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+            }, Math.random() * 2000); // Stagger messages to avoid overwhelming
+            
+            return donor;
+        }
+
+        function submitEmergencyRequest() {
+            const patientName = document.getElementById('patient-name').value;
+            const contactPhone = document.getElementById('contact-phone').value;
+            const hospitalName = document.getElementById('hospital-name').value;
+            const doctorName = document.getElementById('doctor-name').value;
+            const bloodType = document.querySelector('input[name="blood-type"]:checked')?.value;
+            const urgency = document.querySelector('input[name="urgency"]:checked')?.value;
+            const unitsNeeded = document.getElementById('units-needed').value;
+            const additionalDetails = document.getElementById('additional-details').value;
+            
+            if (!patientName || !contactPhone || !hospitalName || !doctorName || !bloodType || !urgency) {
+                showNotification('Please fill in all required fields', 'emergency');
+                return;
+            }
+            
+            // Show loading
+            const submitButton = document.querySelector('.emergency-submit');
+            const loadingSpinner = document.getElementById('submit-loading');
+            submitButton.disabled = true;
+            loadingSpinner.style.display = 'inline-block';
+            
+            // Find compatible donors
+            const compatibleDonors = findCompatibleDonors(bloodType);
+            
+            // Simulate emergency request submission
+            setTimeout(() => {
+                submitButton.disabled = false;
+                loadingSpinner.style.display = 'none';
+                
+                if (compatibleDonors.length === 0) {
+                    showNotification('No compatible donors found in database. Contacting blood banks...', 'emergency');
+                } else {
+                    showNotification(`Emergency request sent! Found ${compatibleDonors.length} compatible donors nearby.`, 'emergency');
+                    
+                    // Contact all compatible donors
+                    const contactedDonors = [];
+                    compatibleDonors.forEach(donor => {
+                        contactedDonors.push(contactDonorForEmergency(donor, patientName, bloodType, hospitalName, urgency));
+                    });
+                    
+                    // Show contacted donors
+                    displayContactedDonors(contactedDonors);
+                    
+                    // Show follow-up notifications
+                    setTimeout(() => {
+                        showNotification(`WhatsApp messages sent to ${contactedDonors.length} compatible donors`, 'success');
+                    }, 2000);
+                    
+                    setTimeout(() => {
+                        showNotification('Blood banks and hospitals in the network have been notified', 'success');
+                    }, 4000);
+                    
+                    setTimeout(() => {
+                        showNotification('Emergency helpline (1800-BLOOD-911) has been alerted', 'success');
+                    }, 6000);
+                }
+                
+                // Clear form after submission
+                clearForm();
+                
+            }, 2000);
+        }
+
+        function displayContactedDonors(donors) {
+            const section = document.getElementById('contacted-donors-section');
+            const list = document.getElementById('contacted-donors-list');
+            
+            list.innerHTML = donors.map(donor => `
+                <div class="contacted-donor">
+                    <h4 style="margin-bottom: 0.5rem;">${donor.name}</h4>
+                    <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">
+                        ${donor.bloodType} • ${donor.location} • ${donor.distance}
+                    </p>
+                    <p style="font-size: 0.8rem; color: #666;">
+                        Phone: ${donor.phone}
+                    </p>
+                    <div class="donor-status">
+                        ✅ WhatsApp message sent
+                    </div>
+                </div>
+            `).join('');
+            
+            section.style.display = 'block';
+            
+            // Scroll to show contacted donors
+            setTimeout(() => {
+                section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+
+        function clearForm() {
+            document.getElementById('patient-name').value = '';
+            document.getElementById('contact-phone').value = '';
+            document.getElementById('hospital-name').value = '';
+            document.getElementById('doctor-name').value = '';
+            document.getElementById('additional-details').value = '';
+            document.getElementById('units-needed').selectedIndex = 0;
+            document.querySelectorAll('input[name="blood-type"]').forEach(input => input.checked = false);
+            document.querySelectorAll('input[name="urgency"]').forEach(input => input.checked = false);
+        }
+
+        function displayEmergencyRequests() {
+            const container = document.getElementById('emergency-requests');
+            
+            container.innerHTML = emergencyRequests.map(request => {
+                const urgencyClass = `urgency-${request.urgency}-badge`;
+                const borderColor = request.urgency === 'critical' ? '#ff6b6b' : 
+                                   request.urgency === 'urgent' ? '#f59e0b' : '#22c55e';
+                
+                return `
+                    <div class="request-card" style="border-left-color: ${borderColor};">
+                        <div class="request-header">
+                            <h4 style="color: #333;">${request.patientName}</h4>
+                            <span class="request-urgency ${urgencyClass}">${request.urgency}</span>
+                        </div>
+                        
+                        <div class="blood-type-needed">
+                            🩸 ${request.bloodType} - ${request.unitsNeeded} Units
+                        </div>
+                        
+                        <div class="request-details">
+                            <div class="detail-row">
+                                <span>🏥</span> ${request.hospital}
+                            </div>
+                            <div class="detail-row">
+                                <span>📍</span> ${request.location}
+                            </div>
+                            <div class="detail-row">
+                                <span>⏰</span> Posted ${request.timePosted}
+                            </div>
+                            <div class="detail-row">
+                                <span>📞</span> ${request.contact}
+                            </div>
+                            <div class="detail-row">
+                                <span>📋</span> ${request.condition}
+                            </div>
+                        </div>
+                        
+                        <div class="request-actions">
+                            <button class="btn-respond" onclick="respondToRequest(${request.id})">
+                                🤝 I Can Help
+                            </button>
+                            <button class="btn-share" onclick="shareRequest(${request.id})">
+                                📤 Share Request
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function respondToRequest(requestId) {
+            const request = emergencyRequests.find(r => r.id === requestId);
+            if (request) {
+                showNotification(`Connecting you with ${request.patientName}'s emergency contact...`, 'success');
+                
+                // Create WhatsApp message for responding donor
+                const message = `Hi! I saw your emergency blood request on BloodConnect.
+
+Patient: ${request.patientName}
+Blood Type: ${request.bloodType}
+Hospital: ${request.hospital}
+
+I am available to donate blood. Please let me know the next steps.
+
+Thank you.`;
+                
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/${request.contact.replace(/[^\d]/g, '')}?text=${encodedMessage}`;
+                
+                setTimeout(() => {
+                    window.open(whatsappURL, '_blank');
+                }, 1000);
+            }
+        }
+
+        function shareRequest(requestId) {
+            const request = emergencyRequests.find(r => r.id === requestId);
+            if (request) {
+                const shareMessage = `🚨 URGENT BLOOD NEEDED 🚨
+
+Patient: ${request.patientName}
+Blood Type: ${request.bloodType} (${request.unitsNeeded} units)
+Hospital: ${request.hospital}, ${request.location}
+Urgency: ${request.urgency.toUpperCase()}
+
+Please share this with anyone who can help or donate!
+
+Contact: ${request.contact}
+
+Every share can save a life! 🙏
+
+#BloodDonation #SaveLives #BloodConnect`;
+                
+                // For demonstration, show notification
+                showNotification('Sharing emergency request on social media and WhatsApp...', 'success');
+                
+                // In a real app, this would open native share dialog or copy to clipboard
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Emergency Blood Request',
+                        text: shareMessage
+                    });
+                } else {
+                    // Fallback: copy to clipboard
+                    navigator.clipboard.writeText(shareMessage).then(() => {
+                        setTimeout(() => {
+                            showNotification('Emergency request copied to clipboard! Please share with others.', 'success');
+                        }, 1500);
+                    });
+                }
+            }
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notification.className = `notification ${type}`;
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, type === 'emergency' ? 6000 : 4000);
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default urgency to critical for emergency page
+            document.getElementById('critical').checked = true;
+        });
+    </script>
+</body>
+</html>

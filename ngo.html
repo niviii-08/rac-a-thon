@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Partners - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .partnership-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .ngo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .ngo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .ngo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ngo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ngo-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .ngo-info h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .verification-badge {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .ngo-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .ngo-stat {
+            text-align: center;
+        }
+
+        .ngo-stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4facfe;
+        }
+
+        .ngo-stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .upcoming-camps {
+            margin: 1.5rem 0;
+        }
+
+        .camp-item {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            color: #333;
+        }
+
+        .camp-date {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #4facfe;
+            border: 2px solid #4facfe;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .partnership-cta {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .partnership-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .ngo-grid { grid-template-columns: 1fr; }
+            .ngo-stats { grid-template-columns: repeat(2, 1fr); }
+            .partnership-benefits { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="emergency-response.html">Emergency</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1>NGO Partnership Network</h1>
+                <p>Collaborate with verified organizations to maximize blood donation impact</p>
+            </div>
+
+            <div class="partnership-stats">
+                <div class="stat-card">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Partner NGOs</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #48bb78, #38a169);">
+                    <div class="stat-number">4,567</div>
+                    <div class="stat-label">Units Collected</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Camps Organized</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Active This Week</div>
+                </div>
+            </div>
+
+            <div class="ngo-grid">
+                <div class="ngo-card">
+                    <div class="ngo-header">
+                        <div class="ngo-avatar">RC</div>
+                        <div class="ngo-info">
+                            <h3>Red Cross Society</h3>
+                            <div class="verification-badge">Verified Partner</div>
+                        </div>
+                    </div>
+                    <p style="color: #666; margin-bottom: 1rem;">Leading humanitarian organization conducting regular blood donation camps across Tamil Nadu.</p>
+                    
+                    <div class="ngo-stats">
+                        <div class="ngo-stat">
+                            <div class="ngo-stat-number">2,456</div>
+                            <div class="ngo-stat-label">Units Collected</div>
+                        </div>
+                        <div class="ngo-stat">
+                            <div class="ngo-stat-number">48</div>
+                            <div class="ngo-stat-label">Camps Organized</div>
+                        </div>
+                        <div class="ngo-stat">
+                            <div class="ngo-stat-number">5.0</div>
+                            <div class="ngo-stat-label">Rating</div>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-camps">
+                        <h4 style="margin-bottom: 0.8rem;">Upcoming Camps</h4>
+                        <div class="camp-item">
+                            <div class="camp-date">Tomorrow - 9:00 AM</div>
+                            <strong>Community Center Blood Drive</strong>
+                            <p>RS Puram Community Hall</p>
+                        </div>
+                        <div class="camp-item">
+                            <div class="camp-date">This Weekend</div>
+                            <strong>Corporate Partnership Drive</strong>
+                            <p>IT Park, Tidel Park</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary">Partner With Us</button>
+                        <button class="btn btn-outline">View Details</button>
+                    </div>
+                

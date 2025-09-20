@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Blood Camp - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Form Styling */
+        .camp-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .form-section h3 {
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+        }
+
+        /* Camp Type Cards */
+        .camp-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .camp-type-card {
+            background: #f8f9fa;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .camp-type-card:hover, .camp-type-card.selected {
+            border-color: #e53e3e;
+            background: rgba(229, 62, 62, 0.05);
+        }
+
+        .camp-type-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .camp-type-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Date and Time Selection */
+        .datetime-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover, .time-slot.selected {
+            border-color: #e53e3e;
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e2e8f0;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .camp-types {
+                grid-template-columns: 1fr;
+            }
+
+            .datetime-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="enhanced_bloodconnect_with_ngos.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="enhanced_bloodconnect_with_ngos.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="blood-camps.html">Blood Camps</a>
+                    <a href="ngo_signup_page.html">NGO Portal</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="breadcrumb">
+                <a href="enhanced_bloodconnect_with_ngos.html">Home</a> > 
+                <a href="#ngos">NGO Portal</a> > 
+                <span>Schedule Blood Camp</span>
+            </div>
+
+            <div class="page-header">
+                <h1>Schedule Blood Camp</h1>
+                <p>Organize a blood donation drive with BloodConnect. Fill out the form below to get started.</p>
+            </div>
+
+            <form class="camp-form" id="campScheduleForm">
+                <!-- Organization Details -->
+                <div class="form-section">
+                    <h3>Organization Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="organizationName">Organization Name <span class="required">*</span></label>
+                            <input type="text" id="organizationName" name="organizationName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person <span class="required">*</span></label>
+                            <input type="text" id="contactPerson" name="contactPerson" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email <span class="required">*</span></label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="contactPhone" name="contactPhone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Camp Details -->
+                <div class="form-section">
+                    <h3>Camp Details</h3>
+                    <div class="form-group">
+                        <label for="campName">Camp Name <span class="required">*</span></label>
+                        <input type="text" id="campName" name="campName" required placeholder="e.g., Community Blood Drive 2025">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Camp Type <span class="required">*</span></label>
+                        <div class="camp-types">
+                            <div class="camp-type-card" data-type="community">
+                                <div class="camp-type-title">Community Drive</div>
+                                <div class="camp-type-desc">Open to public</div>
+                            </div>
+                            <div class="camp-type-card" data-type="corporate">
+                                <div class="camp-type-title">Corporate Event</div>
+                                <div class="camp-type-desc">Employee focused</div>
+                            </div>
+                            <div class="camp-type-card" data-type="educational">
+                                <div class="camp-type-title">Educational</div>
+                                <div class="camp-type-desc">Schools & colleges</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="expectedDonors">Expected Donors</label>
+                            <select id="expectedDonors" name="expectedDonors">
+                                <option value="">Select range</option>
+                                <option value="50-100">50-100 donors</option>
+                                <option value="100-200">100-200 donors</option>
+                                <option value="200-300">200-300 donors</option>
+                                <option value="300+">300+ donors</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="urgency">Urgency Level</label>
+                            <select id="urgency" name="urgency">
+                                <option value="routine">Routine</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="emergency">Emergency</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="form-section">
+                    <h3>Location Details</h3>
+                    <div class="form-group">
+                        <label for="venueName">Venue Name <span class="required">*</span></label>
+                        <input type="text" id="venueName" name="venueName" required placeholder="e.g., Community Center, School Hall">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="venueAddress">Complete Address <span class="required">*</span></label>
+                        <textarea id="venueAddress" name="venueAddress" rows="3" required placeholder="Enter complete address"></textarea>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">PIN Code <span class="required">*</span></label>
+                            <input type="text" id="pincode" name="pincode" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date & Time -->
+                <div class="form-section">
+                    <h3>Schedule</h3>
+                    <div class="datetime-grid">
+                        <div class="form-group">
+                            <label for="campDate">Preferred Date <span class="required">*</span></label>
+                            <input type="date" id="campDate" name="campDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time Duration <span class="required">*</span></label>
+                            <div class="time-slots">
+                                <div class="time-slot" data-time="morning">
+                                    <div>Morning</div>
+                                    <div style="font-size: 0.8rem; color: #666;">9 AM - 1 PM</div>
+                                </div>
+                                <div class="time-slot" data-time="afternoon">
+                                    <div>Afternoon</div>
+                                    <div style="font-size: 0.8rem; color: #666;">2 PM - 6 PM</div>
+                                </div>
+                                <div class="time-slot" data-time="full-day">
+                                    <div>Full Day</div>
+                                    <div style="font-size: 0.8rem; color: #666;">9 AM - 6 PM</div>
+                                </div>
+                                <div class="time-slot" data-time="custom">
+                                    <div>Custom</div>
+                                    <div style="font-size: 0.8rem; color: #666;">Specify below</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="customTimeGroup" style="display: none;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="startTime">Start Time</label>
+                                <input type="time" id="startTime" name="startTime">
+                            </div>
+                            <div class="form-group">
+                                <label for="endTime">End Time</label>
+                                <input type="time" id="endTime" name="endTime">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3>Additional Details</h3>
+                    <div class="form-group">
+                        <label for="specialRequirements">Special Requirements or Notes</label>
+                        <textarea id="specialRequirements" name="specialRequirements" rows="4" placeholder="Any special requirements, accessibility needs, or additional information..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="goBack()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Schedule Camp</button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <h3>Camp Scheduled Successfully!</h3>
+                <p>Your blood camp request has been submitted. Our team will review and contact you within 24 hours to confirm details and coordinate support.</p>
+                <p><strong>Reference ID:</strong> <span id="referenceId">BC-CAMP-2025-001</span></p>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="window.location.href='enhanced_bloodconnect_with_ngos.html'">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedCampType = null;
+        let selectedTimeSlot = null;
+
+        // Camp type selection
+        document.querySelectorAll('.camp-type-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.camp-type-card').forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedCampType = this.dataset.type;
+            });
+        });
+
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTimeSlot = this.dataset.time;
+                
+                // Show custom time inputs if custom is selected
+                const customTimeGroup = document.getElementById('customTimeGroup');
+                if (selectedTimeSlot === 'custom') {
+                    customTimeGroup.style.display = 'block';
+                } else {
+                    customTimeGroup.style.display = 'none';
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('campScheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!selectedCampType) {
+                alert('Please select a camp type');
+                return;
+            }
+            
+            if (!selectedTimeSlot) {
+                alert('Please select a time duration');
+                return;
+            }
+
+            // Simulate form submission
+            const formData = new FormData(this);
+            formData.append('campType', selectedCampType);
+            formData.append('timeSlot', selectedTimeSlot);
+            
+            // Show success message
+            document.querySelector('.camp-form').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Generate reference ID
+            const referenceId = 'BC-CAMP-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            document.getElementById('referenceId').textContent = referenceId;
+        });
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Set minimum date to today
+        document.getElementById('campDate').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

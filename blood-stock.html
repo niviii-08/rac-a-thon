@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Stock Status - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .blood-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .blood-type-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .blood-type-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blood-type-card.high {
+            border-color: #48bb78;
+        }
+
+        .blood-type-card.medium {
+            border-color: #ed8936;
+        }
+
+        .blood-type-card.low {
+            border-color: #f56565;
+        }
+
+        .blood-type-card.critical {
+            border-color: #e53e3e;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .blood-type {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .stock-level {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .stock-level.high {
+            color: #48bb78;
+        }
+
+        .stock-level.medium {
+            color: #ed8936;
+        }
+
+        .stock-level.low {
+            color: #f56565;
+        }
+
+        .stock-level.critical {
+            color: #e53e3e;
+        }
+
+        .stock-units {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .blood-banks-section {
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+
+        .bank-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .bank-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .bank-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .bank-distance {
+            background: #e2e8f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: #4a5568;
+        }
+
+        .stock-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stock-item {
+            text-align: center;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .urgent-requests {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .blood-type-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bank-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="ngo_signup_page.html">NGO Portal</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Blood Stock Status</h1>
+                <p>Real-time blood inventory across partner blood banks and hospitals</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">Last updated: <span id="lastUpdate"></span></p>
+            </div>
+
+            <div class="blood-type-grid">
+                <div class="blood-type-card high">
+                    <div class="blood-type">A+</div>
+                    <div class="stock-level high">High Stock</div>
+                    <div class="stock-units">847 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card medium">
+                    <div class="blood-type">A-</div>
+                    <div class="stock-level medium">Medium</div>
+                    <div class="stock-units">234 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card high">
+                    <div class="blood-type">B+</div>
+                    <div class="stock-level high">High Stock</div>
+                    <div class="stock-units">623 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card low">
+                    <div class="blood-type">B-</div>
+                    <div class="stock-level low">Low Stock</div>
+                    <div class="stock-units">89 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card medium">
+                    <div class="blood-type">AB+</div>
+                    <div class="stock-level medium">Medium</div>
+                    <div class="stock-units">156 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card low">
+                    <div class="blood-type">AB-</div>
+                    <div class="stock-level low">Low Stock</div>
+                    <div class="stock-units">43 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card medium">
+                    <div class="blood-type">O+</div>
+                    <div class="stock-level medium">Medium</div>
+                    <div class="stock-units">445 units available</div>
+                    <button class="btn btn-primary">Find Banks</button>
+                </div>
+
+                <div class="blood-type-card critical">
+                    <div class="blood-type">O-</div>
+                    <div class="stock-level critical">Critical</div>
+                    <div class="stock-units">12 units available</div>
+                    <button class="btn btn-primary">Urgent Need</button>
+                </div>
+            </div>
+
+            <div class="blood-banks-section">
+                <h2 class="section-title">Nearby Blood Banks</h2>
+
+                <div class="bank-card">
+                    <div class="bank-header">
+                        <div class="bank-name">Government General Hospital Blood Bank</div>
+                        <div class="bank-distance">1.2 km</div>
+                    </div>
+                    <div class="stock-summary">
+                        <div class="stock-item">A+: 124</div>
+                        <div class="stock-item">A-: 45</div>
+                        <div class="stock-item">B+: 89</div>
+                        <div class="stock-item">B-: 12</div>
+                        <div class="stock-item">AB+: 23</div>
+                        <div class="stock-item">AB-: 8</div>
+                        <div class="stock-item">O+: 156</div>
+                        <div class="stock-item">O-: 3</div>
+                    </div>
+                    <p style="color: #666; font-size: 0.9rem;">Contact: +91 422 2530000 | 24/7 Emergency Service</p>
+                </div>
+
+                <div class="bank-card">
+                    <div class="bank-header">
+                        <div class="bank-name">KMCH Blood Bank</div>
+                        <div class="bank-distance">2.8 km</div>
+                    </div>
+                    <div class="stock-summary">
+                        <div class="stock-item">A+: 89</div>
+                        <div class="stock-item">A-: 34</div>
+                        <div class="stock-item">B+: 67</div>
+                        <div class="stock-item">B-: 15</div>
+                        <div class="stock-item">AB+: 28</div>
+                        <div class="stock-item">AB-: 9</div>
+                        <div class="stock-item">O+: 134</div>
+                        <div class="stock-item">O-: 6</div>
+                    </div>
+                    <p style="color: #666; font-size: 0.9rem;">Contact: +91 422 4000000 | Private Hospital</p>
+                </div>
+
+                <div class="bank-card">
+                    <div class="bank-header">
+                        <div class="bank-name">PSG Hospitals Blood Bank</div>
+                        <div class="bank-distance">3.5 km</div>
+                    </div>
+                    <div class="stock-summary">
+                        <div class="stock-item">A+: 156</div>
+                        <div class="stock-item">A-: 67</div>
+                        <div class="stock-item">B+: 123</div>
+                        <div class="stock-item">B-: 23</div>
+                        <div class="stock-item">AB+: 45</div>
+                        <div class="stock-item">AB-: 12</div>
+                        <div class="stock-item">O+: 189</div>
+                        <div class="stock-item">O-: 8</div>
+                    </div>
+                    <p style="color: #666; font-size: 0.9rem;">Contact: +91 422 2570170 | Teaching Hospital</p>
+                </div>
+            </div>
+
+            <div class="urgent-requests">
+                <h3 style="margin-bottom: 1rem;">Critical Stock Alert</h3>
+                <p><strong>O- Blood Type:</strong> Only 12 units available across all banks</p>
+                <p><strong>B- Blood Type:</strong> Low stock - 89 units remaining</p>
+                <p style="margin-top: 1rem;">Emergency donors needed. Contact nearest blood bank immediately.</p>
+                <button class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white; margin-top: 1rem;">Emergency Donation</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleTimeString();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimestamp();
+            setInterval(updateTimestamp, 30000); // Update every 30 seconds
+
+            // Add click handlers to blood type cards
+            document.querySelectorAll('.blood-type-card .btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const bloodType = this.closest('.blood-type-card').querySelector('.blood-type').textContent;
+                    alert(`Showing blood banks with ${bloodType} availability...`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

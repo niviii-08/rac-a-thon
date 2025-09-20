@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Smart Blood Donation Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e53e3e;
+            border: 2px solid #e53e3e;
+        }
+
+        .btn-outline:hover {
+            background: #e53e3e;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a"><stop offset="0" stop-color="%23fff" stop-opacity=".1"/><stop offset="1" stop-color="%23fff" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23a)"/><circle cx="80" cy="80" r="3" fill="url(%23a)"/><circle cx="40" cy="70" r="1.5" fill="url(%23a)"/></svg>') repeat;
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emergency-button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff416c, #ff4757);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(255, 65, 108, 0.3);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 20px 40px rgba(255, 65, 108, 0.3); }
+            50% { box-shadow: 0 25px 50px rgba(255, 65, 108, 0.5); }
+            100% { box-shadow: 0 20px 40px rgba(255, 65, 108, 0.3); }
+        }
+
+        .emergency-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 25px 50px rgba(255, 65, 108, 0.5);
+        }
+
+        /* Enhanced Dashboard Section */
+        .dashboard {
+            padding: 6rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin-top: -50px;
+            border-radius: 50px 50px 0 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #e53e3e;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* NGO Section Styles */
+        .ngo-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 6rem 0;
+            color: white;
+        }
+
+        .ngo-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ngo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        .ngo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .ngo-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .ngo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e53e3e;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Blood Camp Styles */
+        .camp-card {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .camp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .camp-urgent {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            animation: urgentPulse 2s infinite;
+        }
+
+        @keyframes urgentPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .camp-date {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Live Indicator */
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        /* Search Section */
+        .search-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .search-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .search-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .emergency-button {
+                width: 150px;
+                height: 150px;
+                font-size: 1.2rem;
+            }
+
+            .ngo-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">BloodConnect</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="find-donors.html">Find Donors</a></li>
+                <li><a href="blood-banks.html">Blood Banks</a></li>
+                <li><a href="#ngos">NGOs & Camps</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline" onclick="showLogin()">Login</a>
+                <a href="signup.html" class="btn btn-primary" onclick="showRegister()">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Save Lives, Connect Hearts</h1>
+                    <p>Emergency blood donation platform connecting donors, recipients, blood banks, and NGOs in real-time. Find blood when you need it, donate when you can, organize when you care.</p>
+                    <div class="hero-buttons">
+                        <a href="find-donors.html" class="btn btn-primary" onclick="findBlood()">Find Blood Now</a>
+                        <a href="signup.html" class="btn btn-outline" onclick="registerDonor()">Become a Donor</a>
+                        <a href="ngo_signup.html" class="btn btn-outline" onclick="registerNGO()">Register NGO</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <button class="emergency-button" onclick="emergencyRequest()">
+                        EMERGENCY<br>REQUEST
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #2d3748;">
+                <span class="live-indicator"></span>Live Dashboard
+            </h2>
+            <p style="text-align: center; color: #666; margin-bottom: 3rem;">
+                Real-time blood donation ecosystem - Updated: <span id="lastUpdate"></span>
+            </p>
+            
+            <!-- Stats Overview -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; text-align: center; padding: 1.5rem; border-radius: 15px;">
+                    <div style="font-size: 2rem; font-weight: bold;" id="totalDonors">1,247</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Active Donors</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #4facfe, #00f2fe); color: white; text-align: center; padding: 1.5rem; border-radius: 15px;">
+                    <div style="font-size: 2rem; font-weight: bold;" id="activeNGOs">23</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Partner NGOs</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; text-align: center; padding: 1.5rem; border-radius: 15px;">
+                    <div style="font-size: 2rem; font-weight: bold;" id="activeCamps">8</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Active Blood Camps</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #fa709a, #fee140); color: white; text-align: center; padding: 1.5rem; border-radius: 15px;">
+                    <div style="font-size: 2rem; font-weight: bold;" id="todayDonations">156</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Today's Collections</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: white; text-align: center; padding: 1.5rem; border-radius: 15px;">
+                    <div style="font-size: 2rem; font-weight: bold;" id="emergencyRequests">7</div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Emergency Requests</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🩸 Blood Stock Status</h3>
+                    <div id="blood-stock">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span>A+</span>
+                            <span style="color: #48bb78; font-weight: bold;">High</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span>O-</span>
+                            <span style="color: #e53e3e; font-weight: bold;">Critical</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span>B+</span>
+                            <span style="color: #ed8936; font-weight: bold;">Low</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>AB-</span>
+                            <span style="color: #48bb78; font-weight: bold;">Available</span>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <a href="blood-stock.html" class="btn btn-primary" style="padding: 0.8rem 2rem; display: inline-block; border-radius: 30px;">
+                        View Detailed Stock
+                        </a>
+                    </div>
+
+
+                </div>
+                
+                <div class="card">
+                    <h3>📍 Nearby Donors</h3>
+                    <p><strong>24</strong> active donors within 5km</p>
+                    <p><strong>8</strong> available for immediate donation</p>
+                    <button class="btn btn-primary" onclick="viewDonors()" style="margin-top: 1rem;">View All Donors</button>
+                </div>
+                
+                <div class="card">
+                    <h3>🏥 Blood Banks</h3>
+                    <p><strong>12</strong> blood banks nearby</p>
+                    <p><strong>4</strong> with emergency stock</p>
+                    <button class="btn btn-primary" onclick="viewBloodBanks()" style="margin-top: 1rem;">Find Blood Banks</button>
+                </div>
+                
+                <div class="card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: white;">
+                    <h3 style="color: white;">🚨 Emergency Requests</h3>
+                    <p><strong>3</strong> active emergency requests</p>
+                    <p>Latest: O- needed in 2km</p>
+                    <button class="btn" onclick="viewEmergencies()" style="background: rgba(255,255,255,0.2); color: white; margin-top: 1rem; border: 2px solid white;">Respond to Emergency</button>
+                </div>
+
+                <div class="card">
+                    <h3>🏢 NGO Partners</h3>
+                    <p><strong>23</strong> registered NGOs</p>
+                    <p><strong>15</strong> actively organizing camps</p>
+                    <p>Next camp: <strong>Tomorrow at Community Center</strong></p>
+                    <button class="btn btn-primary" onclick="viewNGOs()" style="margin-top: 1rem;">Partner with NGOs</button>
+                </div>
+
+                <div class="card">
+                    <h3>⛺ Active Blood Camps</h3>
+                    <p><strong>8</strong> camps happening today</p>
+                    <p><strong>156</strong> units collected</p>
+                    <p>Nearest: <strong>RedCross Camp - 1.2km</strong></p>
+                    <button class="btn btn-primary" onclick="viewBloodCamps()" style="margin-top: 1rem;">Find Blood Camps</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NGO & Organizations Section -->
+    <section id="ngos" class="ngo-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem;">NGO Partners & Blood Camps</h2>
+            <p style="text-align: center; font-size: 1.2rem; opacity: 0.9; margin-bottom: 3rem;">
+                Collaborating with organizations to organize regular blood donation drives and emergency response
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+                <!-- Featured NGO Card -->
+                <div class="ngo-card">
+                    <div class="ngo-header">
+                        <div class="ngo-logo">RC</div>
+                        <div>
+                            <h3>Red Cross Society</h3>
+                            <p style="color: #666;">Verified NGO Partner</p>
+                        </div>
+                        <div style="margin-left: auto;">
+                            <span style="background: #4CAF50; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">
+                                <span class="live-indicator"></span>Active
+                            </span>
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 1rem;">Leading blood donation organization conducting regular camps and emergency response operations across Tamil Nadu.</p>
+                    
+                    <div class="ngo-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">2,456</div>
+                            <div class="stat-label">Units Collected</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">48</div>
+                            <div class="stat-label">Camps Organized</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">847</div>
+                            <div class="stat-label">Lives Saved</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Upcoming Camps:</h4>
+                        <div class="camp-card">
+                            <div class="camp-date">Tomorrow - 9:00 AM</div>
+                            <h5>Community Center Blood Drive</h5>
+                            <p>Coimbatore Community Hall, RS Puram</p>
+                            <p>Target: 200 units | Expected: 150+ donors</p>
+                        </div>
+                        <div class="camp-card camp-urgent">
+                            <div class="camp-date">URGENT - Today</div>
+                            <h5>Emergency Collection Drive</h5>
+                            <p>Apollo Hospital Parking</p>
+                            <p>Critical need: O-, B- blood types</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="joinBloodCamp('redcross')">Join Camp</button>
+                        <button class="btn btn-outline" onclick="contactNGO('redcross')">Contact NGO</button>
+                    </div>
+                </div>
+
+                <!-- Another NGO Card -->
+                <div class="ngo-card">
+                    <div class="ngo-header">
+                        <div class="ngo-logo" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">RK</div>
+                        <div>
+                            <h3>Rotary Club Coimbatore</h3>
+                            <p style="color: #666;">Community Partner</p>
+                        </div>
+                        <div style="margin-left: auto;">
+                            <span style="background: #4CAF50; color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem;">
+                                <span class="live-indicator"></span>Active
+                            </span>
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 1rem;">Service organization focused on community health initiatives and blood donation awareness programs.</p>
+                    
+                    <div class="ngo-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">1,234</div>
+                            <div class="stat-label">Units Collected</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">28</div>
+                            <div class="stat-label">Camps Organized</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">456</div>
+                            <div class="stat-label">Lives Saved</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Scheduled Camps:</h4>
+                        <div class="camp-card">
+                            <div class="camp-date">This Weekend</div>
+                            <h5>Corporate Blood Drive</h5>
+                            <p>Tidel Park IT Campus</p>
+                            <p>Target: 300 units | Corporate partnership</p>
+                        </div>
+                        <div class="camp-card">
+                            <div class="camp-date">Next Week</div>
+                            <h5>College Awareness Program</h5>
+                            <p>PSG College of Technology</p>
+                            <p>Educational + Donation drive</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="joinBloodCamp('rotary')">Join Camp</button>
+                        <button class="btn btn-outline" onclick="contactNGO('rotary')">Contact NGO</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏢</div>
+                    <h3>Register Your NGO</h3>
+                    <p style="margin: 1rem 0;">Join our network of partner organizations</p>
+                    <button class="btn btn-primary" onclick="registerNGO()">Register NGO</button>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📅</div>
+                    <h3>Schedule Blood Camp</h3>
+                    <p style="margin: 1rem 0;">Organize donation drives in your area</p>
+                    <button class="btn btn-primary" onclick="scheduleBloodCamp()">Schedule Camp</button>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
+                    <h3>Find Blood Camps</h3>
+                    <p style="margin: 1rem 0;">Locate nearby donation camps</p>
+                    <button class="btn btn-primary" onclick="findBloodCamps()">Find Camps</button>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 2rem; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <h3>NGO Analytics</h3>
+                    <p style="margin: 1rem 0;">Track your organization's impact</p>
+                    <button class="btn btn-primary" onclick="viewNGOAnalytics()">View Analytics</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Find Blood Donors & Camps</h2>
+                    <p style="font-size: 1.2rem; opacity: 0.9;">Search for compatible blood donors, banks, and organized camps in your area with real-time availability.</p>
+                </div>
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="blood-type">Blood Type Needed</label>
+                        <select id="blood-type" onchange="searchDonors()">
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter your location" onkeyup="updateLocation()">
+                    </div>
+                    <div class="form-group">
+                        <label for="search-type">Search For</label>
+                        <select id="search-type">
+                            <option value="all">All (Donors + Camps + Banks)</option>
+                            <option value="donors">Individual Donors</option>
+                            <option value="camps">Blood Camps</option>
+                            <option value="banks">Blood Banks</option>
+                            <option value="ngos">NGO Partners</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="urgency">Urgency Level</label>
+                        <select id="urgency">
+                            <option value="routine">Routine</option>
+                            <option value="urgent">Urgent (24 hours)</option>
+                            <option value="emergency">Emergency (Immediate)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="searchDonors()" style="width: 100%;">
+                        <span id="search-text">Search Now</span>
+                        <span id="search-loading" class="loading" style="display: none;"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #2d3748; color: white; padding: 3rem 0; text-align: center;">
+        <div class="container">
+            <h3>BloodConnect</h3>
+            <p>Developed by Team Rac-a-Thon: Neevetha, Rakshita N, Shiv Rakshana R</p>
+            <p>&copy; 2025 BloodConnect. Saving lives through technology and community partnerships.</p>
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="#" style="color: white; text-decoration: none;">Donor Portal</a>
+                <a href="#" style="color: white; text-decoration: none;">NGO Partnership</a>
+                <a href="#" style="color: white; text-decoration: none;">Blood Bank Network</a>
+                <a href="#" style="color: white; text-decoration: none;">Emergency Response</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let searchResults = [];
+        let ngoData = {
+            totalNGOs: 23,
+            activeCamps: 8,
+            todayCollections: 156
+        };
+
+        // Update timestamp
+        function updateTimestamp() {
+            const now = new Date();
+            const timeElement = document.getElementById('lastUpdate');
+            if (timeElement) {
+                timeElement.textContent = now.toLocaleTimeString();
+            }
+        }
+
+        // Emergency request function
+        function emergencyRequest() {
+            showNotification('Emergency request activated! Notifying nearby donors, NGOs, and blood banks...');
+            
+            setTimeout(() => {
+                showNotification('5 compatible donors + 2 NGO camps found within 3km radius!');
+            }, 2000);
+            
+            setTimeout(() => {
+                showNotification('Red Cross emergency team dispatched to your location!');
+            }, 4000);
+        }
+
+        // Enhanced search functionality
+        function searchDonors() {
+            const bloodType = document.getElementById('blood-type').value;
+            const location = document.getElementById('location').value;
+            const searchType = document.getElementById('search-type').value;
+            const urgency = document.getElementById('urgency').value;
+            
+            if (!bloodType) {
+                showNotification('Please select a blood type first');
+                return;
+            }
+
+            document.getElementById('search-text').style.display = 'none';
+            document.getElementById('search-loading').style.display = 'inline-block';
+            
+            setTimeout(() => {
+                document.getElementById('search-text').style.display = 'inline-block';
+                document.getElementById('search-loading').style.display = 'none';
+                
+                let results = '';
+                switch(searchType) {
+                    case 'donors':
+                        results = `${Math.floor(Math.random() * 20) + 5} individual ${bloodType} donors`;
+                        break;
+                    case 'camps':
+                        results = `${Math.floor(Math.random() * 5) + 1} active blood camps with ${bloodType}`;
+                        break;
+                    case 'banks':
+                        results = `${Math.floor(Math.random() * 8) + 2} blood banks with ${bloodType} stock`;
+                        break;
+                    case 'ngos':
+                        results = `${Math.floor(Math.random() * 6) + 2} NGOs organizing ${bloodType} collection`;
+                        break;
+                    default:
+                        results = `${Math.floor(Math.random() * 30) + 10} results (donors, camps, banks)`;
+                }
+                
+                showNotification(`Found ${results} nearby!`);
+                updateDashboard();
+            }, 2000);
+        }
+
+        // NGO Functions
+        function registerNGO() {
+            showNotification('NGO registration started - Redirecting to registration form...');
+            setTimeout(function() {
+            window.location.href = "ngo_signup.html"; 
+            }, 100);
+        }
+
+
+        function scheduleBloodCamp() {
+            showNotification('Blood camp scheduling portal - Redirecting...');
+            setTimeout(function() {
+            window.location.href = "schedule_camp.html"; 
+            }, 100);
+        }
+
+
+        function findBloodCamps() {
+            showNotification('Loading nearby blood camps with real-time availability...');
+            setTimeout(function() {
+            window.location.href = "camps.html"; 
+            }, 100);
+        }
+
+
+        function viewNGOAnalytics() {
+            showNotification('NGO dashboard with impact metrics and collection analytics...');
+            setTimeout(function() {
+            window.location.href = "ngo_analytics.html"; // 👈 replace with your analytics page
+            }, 1000);
+        }
+
+
+        function joinBloodCamp(ngo) {
+            showNotification(`Registering for ${ngo} blood camp - Redirecting to camp page...`);
+            setTimeout(function() {
+            window.location.href = "join_camp.html"; 
+            }, 100);
+        }
+
+
+        function contactNGO(ngo) {
+            showNotification(`Connecting you with ${ngo} - Opening contact details...`);
+            setTimeout(function() {
+            window.location.href = "contact_ngo.html"; // 👈 replace with your actual contact page
+            }, 1000);
+        }
+
+
+        function viewNGOs() {
+    		showNotification('Connecting you with NGO partners...');
+    		setTimeout(function() {
+        	window.location.href = "ngo.html"; 
+    		}, 1000);
+	}
+
+        function viewBloodCamps() {
+    		showNotification('Loading upcoming blood donation camps...');
+    		setTimeout(function() {
+        	window.location.href = "camps.html"; 
+    		}, 1000);
+	}
+
+        function viewBloodStock() {
+            showNotification('Opening detailed blood inventory across all partner facilities...');
+        }
+
+        // Existing functions
+        function showLogin() {
+            showNotification('Multi-role login - Donor, NGO, Hospital, or Blood Bank access');
+        }
+
+        function showRegister() {
+            showNotification('Registration portal - Choose: Individual Donor, NGO, or Healthcare Provider');
+        }
+
+        function registerDonor() {
+            showNotification('Donor registration with Aadhaar verification and eligibility screening');
+        }
+
+        function findBlood() {
+            document.getElementById('blood-type').focus();
+            showNotification('Search across individual donors, NGO camps, and blood banks');
+        }
+
+        function viewDonors() {
+    	    showNotification('Loading donor profiles with real-time availability status...');
+	    setTimeout(function() {
+            window.location.href = "donors_page.html"; 
+   	    }, 100); 
+	}
+
+        function viewBloodStock() {
+    		showNotification('Fetching detailed blood stock information...');
+    		setTimeout(function() {
+       		window.location.href = "blood-stock.html"; 
+    		}, 100);
+	}
+    function viewBloodBanks() {
+        showNotification('Searching nearby blood banks...');
+        setTimeout(function() {
+        window.location.href = "blood-banks.html"; 
+        }, 1000);
+    }
+
+        function viewEmergencies() {
+    		showNotification('Redirecting to emergency requests...');
+    		setTimeout(function() {
+        	window.location.href = "emergency_page.html"; 
+    		}, 1000);
+	}
+
+        function updateLocation() {
+            const location = document.getElementById('location').value;
+            if (location.length > 3) {
+                showNotification(`Searching ${location} for donors, camps, and blood banks...`);
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        function updateDashboard() {
+            const bloodStock = document.getElementById('blood-stock');
+            const bloodTypes = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
+            const statuses = ['High', 'Low', 'Critical', 'Available'];
+            const colors = ['#48bb78', '#ed8936', '#e53e3e', '#48bb78'];
+            
+            setTimeout(() => {
+                bloodStock.innerHTML = bloodTypes.slice(0, 4).map(type => {
+                    const statusIndex = Math.floor(Math.random() * statuses.length);
+                    return `
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                            <span>${type}</span>
+                            <span style="color: ${colors[statusIndex]}; font-weight: bold;">${statuses[statusIndex]}</span>
+                        </div>
+                    `;
+                }).join('');
+            }, 1000);
+
+            // Update NGO stats
+            const stats = ['totalDonors', 'activeNGOs', 'activeCamps', 'todayDonations', 'emergencyRequests'];
+            stats.forEach(statId => {
+                const element = document.getElementById(statId);
+                if (element && Math.random() > 0.8) {
+                    const currentValue = parseInt(element.textContent);
+                    const change = Math.random() > 0.6 ? 1 : 0;
+                    element.textContent = currentValue + change;
+                }
+            });
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimestamp();
+            setInterval(updateDashboard, 15000);
+            setInterval(updateTimestamp, 1000);
+            
+            setTimeout(() => {
+                showNotification('Welcome to BloodConnect - Now with NGO partnerships and blood camps!');
+            }, 1000);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

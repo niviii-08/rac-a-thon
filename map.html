@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nearby Donors and Blood Banks Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" crossorigin=""/>
+    <style>
+      #map { height: 90vh; width: 100%; }
+      body { margin: 0; font-family: Arial, sans-serif; }
+      h2 { text-align: center; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<h2>Nearby Donors and Blood Banks</h2>
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" crossorigin=""></script>
+<script>
+  const patientLat = 11.0168;
+  const patientLon = 76.9558;
+
+  const donors = [];
+  const bloodBanks = [{"id": "e6419767-99cf-41cf-a0e2-5176d632109e", "name": "Coimbatore Red Cross Bank", "lat": 11.018, "lon": 76.956, "distance_km": 0.14}, {"id": "bd621aee-f132-4a85-959e-7ceaa82878ea", "name": "Govt. Hospital Blood Bank", "lat": 11.014, "lon": 76.952, "distance_km": 0.52}, {"id": "b9c32595-e685-4c71-90e0-d6599b95729d", "name": "Coimbatore Red Cross Bank", "lat": 11.018, "lon": 76.956, "distance_km": 0.14}, {"id": "dae91be8-4ca8-4975-8ec6-3e144752d1a4", "name": "Govt. Hospital Blood Bank", "lat": 11.014, "lon": 76.952, "distance_km": 0.52}];
+
+  const map = L.map("map").setView([patientLat, patientLon], 14);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "© OpenStreetMap contributors",
+  }).addTo(map);
+
+  L.circleMarker([patientLat, patientLon], {
+    radius: 10, color: "red", fillColor: "#f03", fillOpacity: 0.7,
+  }).addTo(map).bindPopup("<b>Patient Location</b>").openPopup();
+
+  const donorIcon = L.icon({
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
+    iconSize: [25, 25], iconAnchor: [12, 24], popupAnchor: [0, -20],
+  });
+
+  const bankIcon = L.icon({
+    iconUrl: "https://cdn-icons-png.flaticon.com/512/235/235861.png",
+    iconSize: [25, 25], iconAnchor: [12, 24], popupAnchor: [0, -20],
+  });
+
+  donors.forEach(d => {
+    L.marker([d.lat, d.lon], { icon: donorIcon })
+      .addTo(map)
+      .bindPopup(`<b>${d.name}</b><br>Blood type: ${d.blood_type}<br>${d.distance_km} km away`);
+  });
+
+  bloodBanks.forEach(b => {
+    L.marker([b.lat, b.lon], { icon: bankIcon })
+      .addTo(map)
+      .bindPopup(`<b>${b.name}</b><br>${b.distance_km} km away`);
+  });
+</script>
+</body>
+</html>

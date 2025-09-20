@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Analytics Dashboard - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .page-title h1 {
+            font-size: 2.2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .ngo-info {
+            text-align: right;
+        }
+
+        .ngo-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .ngo-status {
+            background: #48bb78;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e53e3e;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-increase {
+            color: #48bb78;
+        }
+
+        .stat-decrease {
+            color: #e53e3e;
+        }
+
+        /* Charts Section */
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .chart-filter {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, #f8f9fa, #e2e8f0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(229, 62, 62, 0.1) 10px,
+                rgba(229, 62, 62, 0.1) 20px
+            );
+            animation: chartAnimation 3s ease-in-out infinite;
+        }
+
+        @keyframes chartAnimation {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Data Tables */
+        .data-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .data-table tr:hover {
+            background: rgba(229, 62, 62, 0.05);
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .status-ongoing {
+            background: #e6f7ff;
+            color: #1890ff;
+        }
+
+        .status-planned {
+            background: #fff2e8;
+            color: #fa8c16;
+        }
+
+        /* Performance Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .metric-icon.impact {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+
+        .metric-icon.efficiency {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+        }
+
+        .metric-icon.reach {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+            color: white;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .metric-description {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Export Controls */
+        .export-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .page-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .export-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="enhanced_bloodconnect_with_ngos.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="enhanced_bloodconnect_with_ngos.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="blood-camps.html">Blood Camps</a>
+                    <a href="schedule_camp_page.html">Schedule Camp</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="breadcrumb">
+                <a href="enhanced_bloodconnect_with_ngos.html">Home</a> > 
+                <a href="#ngos">NGO Portal</a> > 
+                <span>Analytics Dashboard</span>
+            </div>
+
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Analytics Dashboard</h1>
+                    <p>Track your organization's blood donation impact and performance metrics</p>
+                </div>
+                <div class="ngo-info">
+                    <div class="ngo-name">Red Cross Society - Coimbatore</div>
+                    <div class="ngo-status">Verified Partner</div>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalUnits">2,456</div>
+                    <div class="stat-label">Total Units Collected</div>
+                    <div class="stat-change stat-increase">↗ +12% from last month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCamps">48</div>
+                    <div class="stat-label">Camps Organized</div>
+                    <div class="stat-change stat-increase">↗ +3 this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="livesSaved">847</div>
+                    <div class="stat-label">Lives Saved</div>
+                    <div class="stat-change stat-increase">↗ Estimated impact</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="donorCount">1,234</div>
+                    <div class="stat-label">Registered Donors</div>
+                    <div class="stat-change stat-increase">↗ +45 new this month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgDonation">51</div>
+                    <div class="stat-label">Avg. Donations/Camp</div>
+                    <div class="stat-change stat-increase">↗ 5% improvement</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Success Rate</div>
+                    <div class="stat-change stat-increase">↗ Quality maintained</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="analytics-grid">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Monthly Collection Trends</div>
+                        <select class="chart-filter">
+                            <option>Last 6 Months</option>
+                            <option>Last 12 Months</option>
+                            <option>This Year</option>
+                        </select>
+                    </div>
+                    <div class="chart-placeholder">
+                        <div>Collection trend chart showing monthly blood units collected with target vs actual comparison</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Blood Type Distribution</div>
+                    </div>
+                    <div class="chart-placeholder" style="height: 200px;">
+                        <div>Pie chart showing distribution of collected blood types</div>
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                        <div>O+: 38% | A+: 24% | B+: 18% | AB+: 8%</div>
+                        <div>O-: 6% | A-: 3% | B-: 2% | AB-: 1%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon impact">💝</div>
+                        <div>
+                            <div class="metric-value">847</div>
+                            <div class="metric-description">Lives potentially saved through your blood donations</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon efficiency">⚡</div>
+                        <div>
+                            <div class="metric-value">51.2</div>
+                            <div class="metric-description">Average units collected per camp (Industry avg: 45)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon reach">📍</div>
+                        <div>
+                            <div class="metric-value">23</div>
+                            <div class="metric-description">Different locations covered across Coimbatore district</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Camps Data -->
+            <div class="data-section">
+                <div class="section-title">
+                    Recent Blood Camps Performance
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Camp Name</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Target</th>
+                            <th>Collected</th>
+                            <th>Success Rate</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Emergency Collection Drive</td>
+                            <td>Sep 14, 2025</td>
+                            <td>Apollo Hospital</td>
+                            <td>150</td>
+                            <td>187</td>
+                            <td>125%</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Community Center Drive</td>
+                            <td>Sep 13, 2025</td>
+                            <td>RS Puram Hall</td>
+                            <td>200</td>
+                            <td>156</td>
+                            <td>78%</td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>Corporate Partnership</td>
+                            <td>Sep 15, 2025</td>
+                            <td>TCS Coimbatore</td>
+                            <td>300</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="status-badge status-ongoing">Ongoing</span></td>
+                        </tr>
+                        <tr>
+                            <td>College Awareness Drive</td>
+                            <td>Sep 18, 2025</td>
+                            <td>PSG College</td>
+                            <td>250</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td><span class="status-badge status-planned">Planned</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Monthly Comparison -->
+            <div class="data-section">
+                <div class="section-title">
+                    Monthly Performance Comparison
+                </div>
+                <div class="chart-placeholder" style="height: 250px;">
+                    <div>Bar chart comparing current month performance with previous months and targets</div>
+                </div>
+            </div>
+
+            <!-- Export Section -->
+            <div class="export-section">
+                <h3 style="margin-bottom: 1rem; color: #2d3748;">Export Analytics Report</h3>
+                <p style="color: #666; margin-bottom: 2rem;">Download comprehensive reports for stakeholders and funding applications</p>
+                <div class="export-buttons">
+                    <button class="btn btn-primary" onclick="exportReport('pdf')">Download PDF Report</button>
+                    <button class="btn btn-secondary" onclick="exportReport('excel')">Export to Excel</button>
+                    <button class="btn btn-secondary" onclick="exportReport('email')">Email Summary</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate real-time updates
+        function updateStats() {
+            const stats = [
+                { id: 'totalUnits', increment: 1 },
+                { id: 'donorCount', increment: 0.2 },
+                { id: 'livesSaved', increment: 0.3 }
+            ];
+            
+            stats.forEach(stat => {
+                const element = document.getElementById(stat.id);
+                if (element && Math.random() > 0.85) {
+                    const currentValue = parseInt(element.textContent);
+                    const newValue = Math.floor(currentValue + stat.increment);
+                    element.textContent = newValue.toLocaleString();
+                }
+            });
+        }
+
+        // Export functionality
+        function exportReport(type) {
+            const ngoName = "Red Cross Society - Coimbatore";
+            const reportData = {
+                totalUnits: document.getElementById('totalUnits').textContent,
+                totalCamps: document.getElementById('totalCamps').textContent,
+                livesSaved: document.getElementById('livesSaved').textContent,
+                donorCount: document.getElementById('donorCount').textContent
+            };
+
+            switch(type) {
+                case 'pdf':
+                    alert(`Generating PDF report for ${ngoName}...\n\nReport will include:\n- Performance metrics\n- Charts and graphs\n- Detailed camp analysis\n- Impact assessment`);
+                    break;
+                case 'excel':
+                    alert(`Exporting data to Excel spreadsheet...\n\nIncludes:\n- Raw data tables\n- Monthly comparisons\n- Donor demographics\n- Financial summary`);
+                    break;
+                case 'email':
+                    alert(`Preparing email summary...\n\nSummary will be sent to registered email with:\n- Key performance indicators\n- Recent achievements\n- Upcoming campaigns`);
+                    break;
+            }
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update stats every 30 seconds to simulate real-time data
+            setInterval(updateStats, 30000);
+            
+            // Add smooth animations to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'all 0.5s ease';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 100);
+            });
+        });
+
+        // Simulate chart data updates
+        setInterval(() => {
+            const chartPlaceholders = document.querySelectorAll('.chart-placeholder');
+            chartPlaceholders.forEach(placeholder => {
+                placeholder.style.animation = 'chartAnimation 2s ease-in-out';
+                setTimeout(() => {
+                    placeholder.style.animation = '';
+                }, 2000);
+            });
+        }, 10000);
+    </script>
+</body>
+</html>

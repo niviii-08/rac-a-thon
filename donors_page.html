@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Donors - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-group select, .filter-group input {
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .donors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .donor-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .donor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .donor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .donor-info h3 {
+            color: #2d3748;
+            margin-bottom: 0.3rem;
+        }
+
+        .donor-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .blood-type-badge {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .donor-details {
+            margin-bottom: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .availability {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .availability.available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .availability.busy {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .availability.unavailable {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e53e3e;
+            border: 2px solid #e53e3e;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .search-filters { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="blood-stock.html">Blood Stock</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="ngo_signup_page.html">NGO Portal</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="page-header">
+                <h1>Available Blood Donors</h1>
+                <p>Connect with verified donors in your area for emergency and routine blood needs</p>
+            </div>
+
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label for="blood-type">Blood Type</label>
+                    <select id="blood-type">
+                        <option value="">All Types</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Enter area or PIN code">
+                </div>
+                <div class="filter-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability">
+                        <option value="">All</option>
+                        <option value="available">Available Now</option>
+                        <option value="this-week">This Week</option>
+                        <option value="emergency">Emergency Only</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="distance">Distance</label>
+                    <select id="distance">
+                        <option value="">Any Distance</option>
+                        <option value="2">Within 2km</option>
+                        <option value="5">Within 5km</option>
+                        <option value="10">Within 10km</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card" style="background: linear-gradient(135deg, #48bb78, #38a169);">
+                    <div class="stat-number">127</div>
+                    <div class="stat-label">Available Donors</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Emergency Ready</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                    <div class="stat-number">5.2km</div>
+                    <div class="stat-label">Average Distance</div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                    <div class="stat-number">15min</div>
+                    <div class="stat-label">Response Time</div>
+                </div>
+            </div>
+
+            <div class="donors-grid">
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="donor-avatar">AM</div>
+                            <div class="donor-info">
+                                <h3>Anand Murugan</h3>
+                                <p>Age: 35 | Male | Peelamedu</p>
+                            </div>
+                        </div>
+                        <div class="blood-type-badge">B+</div>
+                    </div>
+                    <div class="donor-details">
+                        <div class="detail-row">
+                            <span>Distance:</span>
+                            <span>3.5 km</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Last Donation:</span>
+                            <span>2 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Total Donations:</span>
+                            <span>15 times</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <span class="availability busy">Next Week</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="contactDonor('Anand Murugan', 'B+', '919787209400')">Contact</button>
+                        <button class="btn btn-outline">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="donor-avatar">SK</div>
+                            <div class="donor-info">
+                                <h3>Sathya Kumar</h3>
+                                <p>Age: 29 | Male | Singanallur</p>
+                            </div>
+                        </div>
+                        <div class="blood-type-badge">AB-</div>
+                    </div>
+                    <div class="donor-details">
+                        <div class="detail-row">
+                            <span>Distance:</span>
+                            <span>4.2 km</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Last Donation:</span>
+                            <span>5 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Total Donations:</span>
+                            <span>6 times</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <span class="availability available">Available</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="contactDonor('Sathya Kumar', 'AB-', '917708624230')">Contact</button>
+                        <button class="btn btn-outline">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div style="display: flex; align-items; center; gap: 1rem;">
+                            <div class="donor-avatar">MJ</div>
+                            <div class="donor-info">
+                                <h3>Meera Jain</h3>
+                                <p>Age: 26 | Female | Saibaba Colony</p>
+                            </div>
+                        </div>
+                        <div class="blood-type-badge">O+</div>
+                    </div>
+                    <div class="donor-details">
+                        <div class="detail-row">
+                            <span>Distance:</span>
+                            <span>2.1 km</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Last Donation:</span>
+                            <span>3 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Total Donations:</span>
+                            <span>9 times</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <span class="availability available">Available</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="contactDonor('Meera Jain', 'O+', '919894106562')">Contact</button>
+                        <button class="btn btn-outline">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="donor-avatar">RS</div>
+                            <div class="donor-info">
+                                <h3>Rajesh Sharma</h3>
+                                <p>Age: 32 | Male | RS Puram</p>
+                            </div>
+                        </div>
+                        <div class="blood-type-badge">A+</div>
+                    </div>
+                    <div class="donor-details">
+                        <div class="detail-row">
+                            <span>Distance:</span>
+                            <span>1.2 km</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Last Donation:</span>
+                            <span>4 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Total Donations:</span>
+                            <span>8 times</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <span class="availability available">Available</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="contactDonor('Rajesh Sharma', 'A+', '919486236369')">Contact</button>
+                        <button class="btn btn-outline">View Profile</button>
+                    </div>
+                </div>
+
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div class="donor-avatar">PK</div>
+                            <div class="donor-info">
+                                <h3>Priya Krishnan</h3>
+                                <p>Age: 28 | Female | Gandhipuram</p>
+                            </div>
+                        </div>
+                        <div class="blood-type-badge">O-</div>
+                    </div>
+                    <div class="donor-details">
+                        <div class="detail-row">
+                            <span>Distance:</span>
+                            <span>2.8 km</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Last Donation:</span>
+                            <span>6 months ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Total Donations:</span>
+                            <span>12 times</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Status:</span>
+                            <span class="availability available">Available</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="contactDonor('Priya Krishnan', 'O-', '916369365611')">Contact</button>
+                        <button class="btn btn-outline">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; padding: 2rem; background: #f8f9fa; border-radius: 12px;">
+                <h3 style="color: #2d3748; margin-bottom: 1rem;">Emergency Contact</h3>
+                <p style="color: #666; margin-bottom: 1rem;">For urgent blood requirements, contact our 24/7 helpline</p>
+                <p style="font-size: 1.5rem; font-weight: bold; color: #e53e3e;">📞 1800-BLOOD-911</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filters = {
+                bloodType: document.getElementById('blood-type'),
+                location: document.getElementById('location'),
+                availability: document.getElementById('availability'),
+                distance: document.getElementById('distance')
+            };
+
+            // Check if filters exist before adding event listeners
+            Object.values(filters).forEach(filter => {
+                if (filter) {
+                    filter.addEventListener('change', applyFilters);
+                    if (filter.type === 'text') {
+                        filter.addEventListener('input', applyFilters);
+                    }
+                }
+            });
+
+            function applyFilters() {
+                // In a real app, this would filter the donor cards
+                console.log('Applying filters...');
+            }
+        });
+
+        // WhatsApp Contact Function
+        function contactDonor(donorName, bloodType, phoneNumber) {
+            // Create WhatsApp message
+            const message = `Hi ${donorName}! 
+
+I found your profile on BloodConnect and we urgently need ${bloodType} blood donation. 
+
+Could you please help us save a life? Your contribution would mean the world to someone in need.
+
+Thank you for being a registered blood donor! 🩸❤️
+
+- BloodConnect Team`;
+
+            // Encode message for URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create WhatsApp URL
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            // Open WhatsApp (works on both mobile and desktop)
+            window.open(whatsappURL, '_blank');
+            
+            // Show confirmation message
+            setTimeout(() => {
+                alert(`WhatsApp opened to contact ${donorName}. Message has been pre-filled for you!`);
+            }, 500);
+        }
+
+        // Alternative function for emergency contacts
+        function emergencyContact(donorName, bloodType, phoneNumber, urgencyLevel = 'urgent') {
+            let message;
+            
+            if (urgencyLevel === 'emergency') {
+                message = `🚨 EMERGENCY BLOOD REQUEST 🚨
+
+Hi ${donorName},
+
+We have a critical emergency requiring ${bloodType} blood donation IMMEDIATELY.
+
+Patient is in critical condition and needs urgent help. Can you donate right now?
+
+Please respond ASAP if available.
+
+Location: [Hospital Name/Address]
+Contact: [Emergency Contact Number]
+
+Thank you for being a lifesaver! 🩸🙏`;
+            } else {
+                message = `Hi ${donorName}! 
+
+I found your profile on BloodConnect and we urgently need ${bloodType} blood donation. 
+
+Could you please help us save a life? Your contribution would mean the world to someone in need.
+
+Thank you for being a registered blood donor! 🩸❤️
+
+- BloodConnect Team`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Function to add emergency contact button (if needed)
+        function addEmergencyButton() {
+            const donorCards = document.querySelectorAll('.donor-card');
+            
+            donorCards.forEach(card => {
+                const buttonContainer = card.querySelector('div[style*="display: flex; gap: 0.5rem;"]');
+                const donorName = card.querySelector('h3').textContent;
+                const bloodType = card.querySelector('.blood-type-badge').textContent;
+                const isAvailable = !card.querySelector('.btn-primary').disabled;
+                
+                if (isAvailable && buttonContainer) {
+                    const emergencyBtn = document.createElement('button');
+                    emergencyBtn.className = 'btn btn-emergency';
+                    emergencyBtn.textContent = '🚨 Emergency';
+                    emergencyBtn.style.backgroundColor = '#ff4757';
+                    emergencyBtn.style.color = 'white';
+                    emergencyBtn.style.fontSize = '0.8rem';
+                    
+                    // Add emergency contact with sample phone number
+                    emergencyBtn.onclick = () => emergencyContact(donorName, bloodType, '919876543210', 'emergency');
+                    
+                    buttonContainer.appendChild(emergencyBtn);
+                }
+            });
+        }
+
+        // Call this function if you want to add emergency buttons
+        // addEmergencyButton();
+    </script>
+</body>
+</html>

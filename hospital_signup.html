@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Hospital Registration — Debug</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ff4d4d, #ff9999);
+      /* 🔴 Red gradient */
+      padding: 28px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 18px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    form {
+      max-width: 820px;
+      margin: auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      transition: 0.3s ease-in-out;
+    }
+
+    form:hover {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #e74c3c;
+      /* 🔴 Red focus */
+      box-shadow: 0 0 6px rgba(231, 76, 60, 0.4);
+    }
+
+    button {
+      background: #e74c3c;
+      /* 🔴 Red button */
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    button:hover {
+      background: #c0392b;
+      transform: scale(1.02);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    label.inline {
+      display: block;
+      margin-top: 6px;
+      font-weight: 600;
+      color: #34495e;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .col {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    #log {
+      max-width: 820px;
+      margin: 18px auto;
+      white-space: pre-wrap;
+      background: #1a1a1a;
+      color: #00ffcc;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 13px;
+      min-height: 40px;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        flex-direction: column;
+      }
+
+      form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h2 style="text-align:center">Hospital / Blood Bank Registration — Debug Build</h2>
+
+  <form id="hospitalForm">
+    <div style="display:flex; gap:12px;">
+      <input name="institutionName" placeholder="Institution Name *" required />
+      <input name="institutionType" placeholder="Institution Type *" required />
+    </div>
+
+    <div class="row">
+      <div class="col"><input name="registrationNumber" placeholder="Registration Number *" required /></div>
+      <div class="col"><input name="licenseNumber" placeholder="License Number" /></div>
+    </div>
+
+    <div class="row">
+      <div class="col"><input name="establishmentYear" type="number" placeholder="Establishment Year" /></div>
+      <div class="col"><input name="primaryPhone" placeholder="Primary Phone (unique) *" required /></div>
+    </div>
+
+    <div class="row">
+      <div class="col"><input name="emergencyPhone" placeholder="Emergency Phone" /></div>
+      <div class="col"><input name="email" type="email" placeholder="Email *" required /></div>
+    </div>
+
+    <input name="website" placeholder="Website (https://...)" />
+    <input name="address" placeholder="Address *" required />
+    <div class="row">
+      <div class="col"><input name="city" placeholder="City *" required /></div>
+      <div class="col"><input name="state" placeholder="State *" required /></div>
+    </div>
+    <input name="pincode" placeholder="Pincode *" required />
+
+    <input name="services" placeholder="Services (comma separated)" />
+
+    <div class="row">
+      <div class="col"><label class="inline">Opening time</label><input name="openingTime" type="time" /></div>
+      <div class="col"><label class="inline">Closing time</label><input name="closingTime" type="time" /></div>
+    </div>
+    <label><input name="is24x7" type="checkbox" /> Open 24x7</label>
+    <label><input name="weekendOpen" type="checkbox" /> Weekend open</label>
+
+    <div class="row">
+      <div class="col"><input name="dailyCapacity" type="number" placeholder="Daily capacity" /></div>
+      <div class="col"><input name="storageCapacity" type="number" placeholder="Storage capacity" /></div>
+    </div>
+    <input name="staffCount" type="number" placeholder="Staff count" />
+
+    <div class="row">
+      <div class="col"><input name="adminName" placeholder="Admin name *" required /></div>
+      <div class="col"><input name="adminDesignation" placeholder="Admin designation *" required /></div>
+    </div>
+    <div class="row">
+      <div class="col"><input name="adminPhone" placeholder="Admin phone *" required /></div>
+      <div class="col"><input name="adminEmail" type="email" placeholder="Admin email *" required /></div>
+    </div>
+
+    <label style="margin-top:10px;"><input name="notificationConsent" type="checkbox" /> I consent to
+      notifications</label>
+
+    <button id="submitBtn" type="submit" style="margin-top:12px">Register Hospital</button>
+  </form>
+
+  <div id="log">Console will appear here — open DevTools for full details</div>
+
+  <script>
+    (function () {
+      const logEl = document.getElementById('log');
+      function log(...args) {
+        console.log(...args);
+        logEl.textContent += '\\n' + args.map(a => (typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a))).join(' ');
+      }
+      function clearLog() { logEl.textContent = ''; }
+
+      // ---------- CONFIG: FILL THESE ----------
+      const SUPABASE_URL = "https://xfjpxsoltbazpisjrydo.supabase.co";    // <-- REPLACE
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmanB4c29sdGJhenBpc2pyeWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc3ODYyNTgsImV4cCI6MjA3MzM2MjI1OH0.mgDmT7ImVfsZAhVVLhHiTTpkhht6fU8Amfu9WXFrD-c";                    // <-- REPLACE
+      // ----------------------------------------
+
+      // Basic checks
+      if (!SUPABASE_URL || SUPABASE_URL.trim() === "") {
+        log('ERROR: SUPABASE_URL is empty. Set SUPABASE_URL at top of this file.');
+        alert('Missing SUPABASE_URL in the HTML file — open the file and set it before submitting.');
+        throw new Error('Missing SUPABASE_URL');
+      }
+      if (!SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.trim() === "") {
+        log('ERROR: SUPABASE_ANON_KEY is empty. Set SUPABASE_ANON_KEY at top of this file.');
+        alert('Missing SUPABASE_ANON_KEY in the HTML file — open the file and set it before submitting.');
+        throw new Error('Missing SUPABASE_ANON_KEY');
+      }
+
+      let supabaseClient;
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        log('Supabase client initialized.', { url: SUPABASE_URL });
+      } catch (err) {
+        log('Failed to initialize Supabase:', err);
+        alert('Failed to initialize Supabase client — check console.');
+        throw err;
+      }
+
+      const form = document.getElementById('hospitalForm');
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        clearLog();
+        log('Form submit — building payload...');
+
+        // read raw entries (strings)
+        const raw = Object.fromEntries(new FormData(form).entries());
+        log('Raw form data:', raw);
+
+        // make sure required string fields are strings and trimmed
+        function s(name) { return (raw[name] !== undefined && raw[name] !== null) ? String(raw[name]).trim() : null; }
+        function n(name) { const v = s(name); return v ? Number(v) : null; }
+        function b(name) { return !!raw[name]; } // checkbox -> 'on' (truthy) or undefined
+
+        // Validate primary phone exists & is string
+        const primaryPhone = s('primaryPhone');
+        if (!primaryPhone) {
+          log('ERROR: primaryPhone is required and must be a string.');
+          alert('Primary phone is required.');
+          return;
+        }
+
+        // Build payload carefully converting types to what DB expects
+        const payload = {
+          primary_phone: primaryPhone,
+          institution_name: s('institutionName'),
+          institution_type: s('institutionType'),
+          registration_number: s('registrationNumber'),
+          license_number: s('licenseNumber') || null,
+          establishment_year: n('establishmentYear'),
+
+          emergency_phone: s('emergencyPhone') || null,
+          email: s('email'),
+          website: s('website') || null,
+
+          address: s('address'),
+          city: s('city'),
+          state: s('state'),
+          pincode: s('pincode'),
+
+          services: s('services') ? s('services').split(',').map(x => x.trim()).filter(Boolean) : [],
+
+          opening_time: s('openingTime') || null,
+          closing_time: s('closingTime') || null,
+          is_24x7: b('is24x7'),
+          weekend_open: b('weekendOpen'),
+
+          daily_capacity: n('dailyCapacity'),
+          storage_capacity: n('storageCapacity'),
+          staff_count: n('staffCount'),
+
+          admin_name: s('adminName'),
+          admin_designation: s('adminDesignation'),
+          admin_phone: s('adminPhone'),
+          admin_email: s('adminEmail'),
+
+          notification_consent: b('notificationConsent')
+        };
+
+        log('Prepared payload (types normalized):', payload);
+
+        // Final safety-check: ensure every text column is a string (not accidentally an array/object)
+        const textFields = ['primary_phone', 'institution_name', 'institution_type', 'registration_number', 'license_number', 'emergency_phone', 'email', 'website', 'address', 'city', 'state', 'pincode', 'admin_name', 'admin_designation', 'admin_phone', 'admin_email'];
+        for (const f of textFields) {
+          const v = payload[f];
+          if (v !== null && v !== undefined && typeof v !== 'string') {
+            log(`ERROR: Field ${f} expected string or null but got:`, v, 'typeof=', typeof v);
+            alert(`Field ${f} must be a string. Check the form input.`);
+            return;
+          }
+        }
+
+        // Insert and catch errors with verbose logging
+        try {
+          log('Inserting to "hospitalss" table...');
+          const { data, error } = await supabaseClient
+            .from('hospitalss')   // <--- your table name
+            .insert([payload]);
+
+          if (error) {
+            // verbose error output
+            log('Supabase insert returned error:', error);
+            // If it's a Postgres type error (e.g. not a string) the error.message often contains exact text
+            alert('Insert error — check console for details: ' + (error.message || JSON.stringify(error)));
+            return;
+          }
+
+          log('Insert successful:', data);
+          alert('✅ Hospital registered successfully!');
+          form.reset();
+
+        } catch (err) {
+          log('Unexpected exception during insert:', err);
+          alert('Unexpected error — check console.');
+        }
+      });
+
+    })();
+  </script>
+</body>
+
+</html>

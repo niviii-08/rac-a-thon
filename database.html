@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blood Donation App</title>
+  <script src="https://unpkg.com/@supabase/supabase-js"></script>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f4f6f9; 
+      padding: 20px; 
+      display: flex; 
+      gap: 40px; 
+    }
+    h1 { color: #d32f2f; }
+    form { 
+      background: #fff; 
+      padding: 20px; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+      max-width: 400px; 
+      flex: 1; 
+    }
+    label { display: block; margin-top: 10px; }
+    input, select { 
+      width: 100%; 
+      padding: 8px; 
+      margin-top: 5px; 
+      border: 1px solid #ccc; 
+      border-radius: 5px; 
+    }
+    button { 
+      margin-top: 15px; 
+      padding: 10px; 
+      background: #d32f2f; 
+      color: white; 
+      border: none; 
+      border-radius: 5px; 
+      cursor: pointer; 
+    }
+    button:hover { background: #b71c1c; }
+  </style>
+</head>
+<body>
+
+  <!-- Registration Form -->
+  <form id="registrationForm">
+    <h1>Register</h1>
+
+    <label>Phone Number:</label>
+    <input type="text" id="phone" required>
+
+    <label>Name:</label>
+    <input type="text" id="name" required>
+
+    <label>Gender:</label>
+    <select id="gender" required>
+      <option value="">--Select--</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <label>Blood Group:</label>
+    <select id="blood_group" required>
+      <option value="">--Select--</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+    </select>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <!-- Login Form -->
+  <form id="loginForm">
+    <h1>Login</h1>
+
+    <label>Phone Number:</label>
+    <input type="text" id="loginPhone" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <script>
+    const { createClient } = supabase
+    const supabaseUrl = "https://xfjpxsoltbazpisjrydo.supabase.co"
+    const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmanB4c29sdGJhenBpc2pyeWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc3ODYyNTgsImV4cCI6MjA3MzM2MjI1OH0.mgDmT7ImVfsZAhVVLhHiTTpkhht6fU8Amfu9WXFrD-c"
+    const db = createClient(supabaseUrl, supabaseKey)
+
+    // 🔹 Registration
+    document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+      e.preventDefault()
+
+      const phone = document.getElementById("phone").value
+      const name = document.getElementById("name").value
+      const gender = document.getElementById("gender").value
+      const age = document.getElementById("age").value
+      const blood_group = document.getElementById("blood_group").value
+
+      const { error: regError } = await db.from("registration").insert([
+        { phone, name, gender, age, blood_group }
+      ])
+
+      if (regError) {
+        alert("❌ Registration Error: " + regError.message)
+      } else {
+        await db.from("login").insert([{ phone }])
+        alert("✅ User registered successfully!")
+        document.getElementById("registrationForm").reset()
+      }
+    })
+
+    // 🔹 Login
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault()
+
+      const phone = document.getElementById("loginPhone").value
+
+      const { data, error } = await db.from("login").select("*").eq("phone", phone)
+
+      if (error) {
+        alert("❌ Login Error: " + error.message)
+      } else if (data.length > 0) {
+        alert("✅ Login successful! Welcome back.")
+      } else {
+        alert("❌ Phone number not found. Please register first.")
+      }
+    })
+  </script>
+
+</body>
+</html>

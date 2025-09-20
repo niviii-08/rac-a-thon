@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Donors - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .donor-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .donor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .donor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        .donor-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .donor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .donor-info h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .blood-type {
+            background: #e53e3e;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .donor-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-busy {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-recent {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .donor-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-contact {
+            flex: 1;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.3);
+        }
+
+        .btn-message {
+            background: transparent;
+            color: #e53e3e;
+            border: 2px solid #e53e3e;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-message:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(229, 62, 62, 0.3);
+            border-radius: 50%;
+            border-top-color: #e53e3e;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .donor-results {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">BloodConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-donors.html" class="active">Find Donors</a></li>
+                <li><a href="blood-banks.html">Blood Banks</a></li>
+                <li><a href="donate.html">Donate</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Find Blood Donors</h1>
+                <p>Connect with verified donors in your area</p>
+            </div>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <h2 style="margin-bottom: 2rem; color: #333;">Search for Donors</h2>
+                
+                <div class="search-form">
+                    <div class="form-group">
+                        <label for="blood-type-needed">Blood Type Needed</label>
+                        <select id="blood-type-needed" onchange="searchDonors()">
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+ (A Positive)</option>
+                            <option value="A-">A- (A Negative)</option>
+                            <option value="B+">B+ (B Positive)</option>
+                            <option value="B-">B- (B Negative)</option>
+                            <option value="AB+">AB+ (AB Positive)</option>
+                            <option value="AB-">AB- (AB Negative)</option>
+                            <option value="O+">O+ (O Positive)</option>
+                            <option value="O-">O- (O Negative)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter city, area, or pincode" value="Coimbatore, Tamil Nadu">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="radius">Search Radius</label>
+                        <select id="radius">
+                            <option value="5">Within 5 KM</option>
+                            <option value="10">Within 10 KM</option>
+                            <option value="20">Within 20 KM</option>
+                            <option value="50">Within 50 KM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="urgency">Urgency Level</label>
+                        <select id="urgency">
+                            <option value="routine">Routine</option>
+                            <option value="urgent">Urgent (24 hours)</option>
+                            <option value="emergency">Emergency (Immediate)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="availability">Availability</label>
+                        <select id="availability">
+                            <option value="">All Donors</option>
+                            <option value="available">Available Now</option>
+                            <option value="this-week">Available This Week</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender">Gender Preference</label>
+                        <select id="gender">
+                            <option value="">No Preference</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age-range">Age Range</label>
+                        <select id="age-range">
+                            <option value="">All Ages</option>
+                            <option value="18-25">18-25 years</option>
+                            <option value="26-35">26-35 years</option>
+                            <option value="36-50">36-50 years</option>
+                            <option value="50+">50+ years</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="searchDonors()" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    <span id="search-text">🔍 Search Donors</span>
+                    <span id="search-loading" class="loading" style="display: none;"></span>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" style="display: none;">
+                <h2 style="color: white; margin: 2rem 0 1rem;">Search Results</h2>
+                <p id="results-count" style="color: rgba(255,255,255,0.9); margin-bottom: 2rem;"></p>
+                
+                <div id="donor-results" class="donor-results">
+                    <!-- Results will be populated here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Sample donor data
+        const donorsDatabase = [
+            {
+                id: 1,
+                name: "Rajesh Kumar",
+                bloodType: "O+",
+                age: 28,
+                gender: "Male",
+                location: "RS Puram, Coimbatore",
+                distance: "2.3 km",
+                lastDonation: "3 months ago",
+                totalDonations: 12,
+                status: "available",
+                phone: "+91-9876543210",
+                verified: true
+            },
+            {
+                id: 2,
+                name: "Priya Sharma",
+                bloodType: "A+",
+                age: 25,
+                gender: "Female",
+                location: "Gandhipuram, Coimbatore",
+                distance: "1.8 km",
+                lastDonation: "4 months ago",
+                totalDonations: 8,
+                status: "available",
+                phone: "+91-9876543211",
+                verified: true
+            },
+            {
+                id: 3,
+                name: "Amit Patel",
+                bloodType: "B+",
+                age: 32,
+                gender: "Male",
+                location: "Peelamedu, Coimbatore",
+                distance: "3.1 km",
+                lastDonation: "2 months ago",
+                totalDonations: 15,
+                status: "recent",
+                phone: "+91-9876543212",
+                verified: true
+            },
+            {
+                id: 4,
+                name: "Kavya Reddy",
+                bloodType: "O-",
+                age: 29,
+                gender: "Female",
+                location: "Saravanampatti, Coimbatore",
+                distance: "4.5 km",
+                lastDonation: "5 months ago",
+                totalDonations: 6,
+                status: "available",
+                phone: "+91-9876543213",
+                verified: true
+            },
+            {
+                id: 5,
+                name: "Suresh Babu",
+                bloodType: "AB+",
+                age: 35,
+                gender: "Male",
+                location: "Singanallur, Coimbatore",
+                distance: "2.8 km",
+                lastDonation: "1 month ago",
+                totalDonations: 20,
+                status: "busy",
+                phone: "+91-9876543214",
+                verified: true
+            },
+            {
+                id: 6,
+                name: "Meera Nair",
+                bloodType: "A-",
+                age: 26,
+                gender: "Female",
+                location: "Vadavalli, Coimbatore",
+                distance: "5.2 km",
+                lastDonation: "6 months ago",
+                totalDonations: 4,
+                status: "available",
+                phone: "+91-9876543215",
+                verified: true
+            }
+        ];
+
+        function searchDonors() {
+            const bloodType = document.getElementById('blood-type-needed').value;
+            const location = document.getElementById('location').value;
+            const urgency = document.getElementById('urgency').value;
+            const availability = document.getElementById('availability').value;
+            
+            // Show loading
+            document.getElementById('search-text').style.display = 'none';
+            document.getElementById('search-loading').style.display = 'inline-block';
+            
+            // Simulate search delay
+            setTimeout(() => {
+                document.getElementById('search-text').style.display = 'inline-block';
+                document.getElementById('search-loading').style.display = 'none';
+                
+                // Filter donors based on criteria
+                let filteredDonors = donorsDatabase;
+                
+                if (bloodType) {
+                    filteredDonors = filteredDonors.filter(donor => 
+                        donor.bloodType === bloodType || isCompatible(bloodType, donor.bloodType)
+                    );
+                }
+                
+                if (availability === 'available') {
+                    filteredDonors = filteredDonors.filter(donor => donor.status === 'available');
+                }
+                
+                displayResults(filteredDonors, bloodType);
+            }, 1500);
+        }
+
+        function isCompatible(needed, donorType) {
+            // Simplified compatibility check - in real app, this would be more comprehensive
+            const compatibility = {
+                'O+': ['O+', 'A+', 'B+', 'AB+'],
+                'O-': ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'],
+                'A+': ['A+', 'AB+'],
+                'A-': ['A+', 'A-', 'AB+', 'AB-'],
+                'B+': ['B+', 'AB+'],
+                'B-': ['B+', 'B-', 'AB+', 'AB-'],
+                'AB+': ['AB+'],
+                'AB-': ['AB+', 'AB-']
+            };
+            
+            return compatibility[donorType] && compatibility[donorType].includes(needed);
+        }
+
+        function displayResults(donors, searchedBloodType) {
+            const resultsSection = document.getElementById('results-section');
+            const resultsCount = document.getElementById('results-count');
+            const donorResults = document.getElementById('donor-results');
+            
+            resultsSection.style.display = 'block';
+            resultsCount.textContent = `Found ${donors.length} compatible donors for ${searchedBloodType || 'your search'}`;
+            
+            if (donors.length === 0) {
+                donorResults.innerHTML = `
+                    <div class="no-results">
+                        <h3>No donors found</h3>
+                        <p>Try adjusting your search criteria or expanding the search radius.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            donorResults.innerHTML = donors.map(donor => `
+                <div class="donor-card">
+                    <div class="donor-header">
+                        <div class="donor-avatar">${donor.name.charAt(0)}</div>
+                        <div class="donor-info">
+                            <h3>${donor.name}</h3>
+                            <span class="blood-type">${donor.bloodType}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="donor-details">
+                        <div class="detail-item">
+                            <span>📍</span> ${donor.location}
+                        </div>
+                        <div class="detail-item">
+                            <span>📏</span> ${donor.distance} away
+                        </div>
+                        <div class="detail-item">
+                            <span>🎂</span> ${donor.age} years old
+                        </div>
+                        <div class="detail-item">
+                            <span>🩸</span> ${donor.totalDonations} donations
+                        </div>
+                        <div class="detail-item">
+                            <span>📅</span> Last: ${donor.lastDonation}
+                        </div>
+                        <div class="detail-item">
+                            <span>✅</span> Verified donor
+                        </div>
+                    </div>
+                    
+                    <div class="status-badge status-${donor.status}">
+                        <span>●</span>
+                        ${donor.status === 'available' ? 'Available Now' : 
+                          donor.status === 'busy' ? 'Currently Busy' : 'Recently Donated'}
+                    </div>
+                    
+                    <div class="donor-actions">
+                        <button class="btn-contact" onclick="contactDonor(${donor.id})" 
+                                ${donor.status !== 'available' ? 'disabled' : ''}>
+                            📞 Contact Donor
+                        </button>
+                        <button class="btn-message" onclick="messageDonor(${donor.id})">
+                            💬 Message
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function contactDonor(donorId) {
+            const donor = donorsDatabase.find(d => d.id === donorId);
+            if (donor) {
+                alert(`Contacting ${donor.name}\nPhone: ${donor.phone}\n\nThis would open your phone app or WhatsApp in a real implementation.`);
+            }
+        }
+
+        function messageDonor(donorId) {
+            const donor = donorsDatabase.find(d => d.id === donorId);
+            if (donor) {
+                alert(`Opening chat with ${donor.name}\n\nThis would open the in-app messaging system in a real implementation.`);
+            }
+        }
+
+        // Auto-search on page load if coming from emergency request
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bloodType = urlParams.get('bloodType');
+            const emergency = urlParams.get('emergency');
+            
+            if (bloodType) {
+                document.getElementById('blood-type-needed').value = bloodType;
+                if (emergency === 'true') {
+                    document.getElementById('urgency').value = 'emergency';
+                }
+                searchDonors();
+            }
+        });
+    </script>
+</body>
+</html>

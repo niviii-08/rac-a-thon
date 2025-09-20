@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact NGO - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: #e53e3e;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* NGO Selection */
+        .ngo-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .ngo-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ngo-card:hover, .ngo-card.selected {
+            border-color: #e53e3e;
+            transform: translateY(-5px);
+        }
+
+        .ngo-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ngo-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .ngo-logo.rotary {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .ngo-logo.lions {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .ngo-info h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .ngo-type {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+
+        .ngo-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .detail-icon {
+            width: 16px;
+            height: 16px;
+            color: #e53e3e;
+        }
+
+        .contact-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .contact-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+        }
+
+        .priority-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .priority-card {
+            background: #f8f9fa;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .priority-card:hover, .priority-card.selected {
+            border-color: #e53e3e;
+            background: rgba(229, 62, 62, 0.1);
+        }
+
+        .priority-card.urgent {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+        }
+
+        .priority-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            display: none;
+        }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+        }
+
+        /* Quick Contact Options */
+        .quick-contact {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .quick-contact h3 {
+            margin-bottom: 1rem;
+        }
+
+        .quick-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .quick-option {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .quick-option:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .quick-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .ngo-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .priority-options {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .quick-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="blood-stock.html">Blood Stock</a>
+                    <a href="blood-camps.html">Blood Camps</a>
+                    <a href="ngo_signup_page.html">NGO Portal</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> > 
+                <a href="#ngos">NGO Partners</a> > 
+                <span>Contact NGO</span>
+            </div>
+
+            <div class="page-header">
+                <h1>Contact NGO Partner</h1>
+                <p>Get in touch with our verified NGO partners for blood donation drives, volunteer opportunities, and emergency requests</p>
+            </div>
+
+            <!-- Quick Contact Options -->
+            <div class="quick-contact">
+                <h3>Emergency Contact</h3>
+                <p>For immediate blood requirements or urgent donations, contact our partners directly:</p>
+                <div class="quick-options">
+                    <div class="quick-option" onclick="emergencyCall('redcross')">
+                        <div class="quick-icon">📞</div>
+                        <h4>Red Cross Emergency</h4>
+                        <p>24/7 Emergency Hotline</p>
+                        <p><strong>+91 422-2345678</strong></p>
+                    </div>
+                    <div class="quick-option" onclick="emergencyCall('rotary')">
+                        <div class="quick-icon">🚨</div>
+                        <h4>Rotary Club Urgent</h4>
+                        <p>Community Response Team</p>
+                        <p><strong>+91 422-3456789</strong></p>
+                    </div>
+                    <div class="quick-option" onclick="whatsappContact()">
+                        <div class="quick-icon">💬</div>
+                        <h4>WhatsApp Support</h4>
+                        <p>Instant messaging support</p>
+                        <p><strong>Chat Now</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGO Selection -->
+            <div class="ngo-selection">
+                <div class="ngo-card" data-ngo="redcross">
+                    <div class="ngo-header">
+                        <div class="ngo-logo">RC</div>
+                        <div class="ngo-info">
+                            <h3>Red Cross Society</h3>
+                            <div class="ngo-type">Emergency Response & Healthcare</div>
+                            <span class="status-badge status-active">Available 24/7</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ngo-details">
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+91 422-2345678 (Emergency)</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>redcross.coimbatore@gmail.com</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>123 Race Course Road, Coimbatore</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Specializes in emergency blood collection & distribution</span>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-bottom: 1rem;">Leading emergency response organization with 24/7 blood bank services, mobile collection units, and disaster response capabilities.</p>
+
+                    <div class="contact-options">
+                        <button class="contact-btn btn-primary" onclick="selectNGO('redcross')">Contact Now</button>
+                        <a href="tel:+914222345678" class="contact-btn btn-secondary">Call Direct</a>
+                    </div>
+                </div>
+
+                <div class="ngo-card" data-ngo="rotary">
+                    <div class="ngo-header">
+                        <div class="ngo-logo rotary">RC</div>
+                        <div class="ngo-info">
+                            <h3>Rotary Club Coimbatore</h3>
+                            <div class="ngo-type">Community Service Organization</div>
+                            <span class="status-badge status-active">Active Partner</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ngo-details">
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+91 422-3456789 (Office Hours)</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>rotary.coimbatore@rotary.org</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>456 RS Puram, Coimbatore</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Community camps & corporate partnerships</span>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-bottom: 1rem;">Service organization focused on community health initiatives, regular blood drives, and awareness programs with strong corporate network.</p>
+
+                    <div class="contact-options">
+                        <button class="contact-btn btn-primary" onclick="selectNGO('rotary')">Contact Now</button>
+                        <a href="tel:+914223456789" class="contact-btn btn-secondary">Call Direct</a>
+                    </div>
+                </div>
+
+                <div class="ngo-card" data-ngo="lions">
+                    <div class="ngo-header">
+                        <div class="ngo-logo lions">LC</div>
+                        <div class="ngo-info">
+                            <h3>Lions Club International</h3>
+                            <div class="ngo-type">Healthcare & Social Service</div>
+                            <span class="status-badge status-active">New Partner</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ngo-details">
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                            </svg>
+                            <span>+91 422-4567890 (9 AM - 6 PM)</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path>
+                            </svg>
+                            <span>lions.coimbatore@lionsclub.org</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>789 Gandhipuram, Coimbatore</span>
+                        </div>
+                        <div class="detail-row">
+                            <svg class="detail-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Eye care, diabetes screening & blood drives</span>
+                        </div>
+                    </div>
+
+                    <p style="color: #666; margin-bottom: 1rem;">International service organization with focus on healthcare services, regular health camps, and community wellness programs.</p>
+
+                    <div class="contact-options">
+                        <button class="contact-btn btn-primary" onclick="selectNGO('lions')">Contact Now</button>
+                        <a href="tel:+914224567890" class="contact-btn btn-secondary">Call Direct</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form" id="contactForm" style="display: none;">
+                <div class="form-section">
+                    <h3>Contact Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="contactName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="contactName" name="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address <span class="required">*</span></label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                

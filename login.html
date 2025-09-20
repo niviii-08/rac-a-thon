@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donation App - Login</title>
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .card h1 {
+            color: #d32f2f;
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #d32f2f;
+            box-shadow: 0 0 8px rgba(211, 47, 47, 0.4);
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #d32f2f;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #b71c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(183, 28, 28, 0.4);
+        }
+
+        .icon {
+            font-size: 50px;
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Card -->
+    <div class="card">
+        <div class="icon">❤️</div>
+        <h1>Blood Donation Login</h1>
+        <p class="tagline">Give Blood, Save Lives</p>
+
+        <form id="loginForm">
+            <label for="loginPhone">📞 Phone Number:</label>
+            <input type="text" id="loginPhone" placeholder="Enter your phone number" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <script>
+        const { createClient } = supabase
+        const supabaseUrl = "https://xfjpxsoltbazpisjrydo.supabase.co"
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmanB4c29sdGJhenBpc2pyeWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc3ODYyNTgsImV4cCI6MjA3MzM2MjI1OH0.mgDmT7ImVfsZAhVVLhHiTTpkhht6fU8Amfu9WXFrD-c"
+        const db = createClient(supabaseUrl, supabaseKey)
+
+        // 🔹 Login
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            const phone = document.getElementById("loginPhone").value
+
+            const { data, error } = await db.from("login").select("*").eq("phone", phone)
+
+            if (error) {
+                alert("❌ Login Error: " + error.message)
+            } else if (data.length > 0) {
+                alert("✅ Login successful! Welcome back.")
+            } else {
+                alert("❌ Phone number not found. Please register first.")
+            }
+        })
+    </script>
+</body>
+
+</html>

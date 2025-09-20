@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Donate Blood & Save Lives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e53e3e;
+            border: 2px solid #e53e3e;
+        }
+
+        .btn-outline:hover {
+            background: #e53e3e;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="a"><stop offset="0" stop-color="%23fff" stop-opacity=".1"/><stop offset="1" stop-color="%23fff" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="20" r="2" fill="url(%23a)"/><circle cx="80" cy="80" r="3" fill="url(%23a)"/><circle cx="40" cy="70" r="1.5" fill="url(%23a)"/></svg>') repeat;
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin-top: -50px;
+            border-radius: 50px 50px 0 0;
+            padding: 4rem 0;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Quick Actions Grid */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .action-card h3 {
+            color: #e53e3e;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Donation Form */
+        .donation-form {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        /* Blood Camp Cards */
+        .camp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .camp-card {
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 20px;
+            padding: 2rem;
+            color: #333;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .camp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .camp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(30px, -30px);
+        }
+
+        .camp-urgent {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            animation: urgentPulse 2s infinite;
+        }
+
+        @keyframes urgentPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .camp-date {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .camp-ngo {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Live Indicator */
+        .live-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        /* Eligibility Checker */
+        .eligibility-checker {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .checklist-icon {
+            font-size: 1.5rem;
+            color: #4CAF50;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+        }
+
+        /* Loading States */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .donation-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success Animation */
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success-animation {
+            animation: successPulse 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">BloodConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-donors.html">Find Donors</a></li>
+                <li><a href="blood-banks.html">Blood Banks</a></li>
+                <li><a href="index.html#ngos">NGOs & Camps</a></li>
+                <li><a href="#" class="active">Donate</a></li>
+                <li><a href="index.html#emergency">Emergency</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Be a Life Saver</h1>
+                    <p>Join thousands of donors making a difference every day. Schedule your donation, find nearby camps, or register for emergency response.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            
+            <!-- Quick Actions -->
+            <div class="section">
+                <h2 class="section-title">How Would You Like to Donate?</h2>
+                <p class="section-subtitle">Choose the most convenient option for you</p>
+                
+                <div class="quick-actions">
+                    <div class="action-card" onclick="showDonationForm()">
+                        <span class="action-icon">🩸</span>
+                        <h3>Schedule Donation</h3>
+                        <p>Book an appointment at your preferred time and location</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Schedule Now</button>
+                    </div>
+                    
+                    <div class="action-card" onclick="findBloodCamps()">
+                        <span class="action-icon">⛺</span>
+                        <h3>Join Blood Camp</h3>
+                        <p>Find NGO-organized camps happening near you today</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Find Camps</button>
+                    </div>
+                    
+                    <div class="action-card" onclick="emergencyDonor()">
+                        <span class="action-icon">🚨</span>
+                        <h3>Emergency Donor</h3>
+                        <p>Register for urgent donation notifications</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Register</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Blood Camps -->
+            <div class="section" id="active-camps">
+                <h2 class="section-title">
+                    <span class="live-indicator"></span>Active Blood Camps Today
+                </h2>
+                <p class="section-subtitle">Join organized donation drives happening right now</p>
+                
+                <div class="camp-grid">
+                    <div class="camp-card camp-urgent">
+                        <div class="camp-date">URGENT - Happening Now</div>
+                        <div class="camp-ngo">Red Cross Society</div>
+                        <h3>Emergency Collection Drive</h3>
+                        <p><strong>📍 Apollo Hospital Parking</strong></p>
+                        <p>Critical need: O-, B- blood types</p>
+                        <p>⏰ Until 6:00 PM | 🎯 Target: 100 units</p>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="joinCamp('emergency-apollo')">Join Now</button>
+                            <button class="btn btn-outline" onclick="getCampDirections('apollo')" style="margin-left: 0.5rem;">Get Directions</button>
+                        </div>
+                    </div>
+                    
+                    <div class="camp-card">
+                        <div class="camp-date">Today - 9:00 AM to 5:00 PM</div>
+                        <div class="camp-ngo">Rotary Club Coimbatore</div>
+                        <h3>Community Center Blood Drive</h3>
+                        <p><strong>📍 Coimbatore Community Hall, RS Puram</strong></p>
+                        <p>All blood types welcome</p>
+                        <p>🎯 Target: 200 units | ✅ 89 collected so far</p>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="joinCamp('community-drive')">Join Camp</button>
+                            <button class="btn btn-outline" onclick="getCampDirections('community')" style="margin-left: 0.5rem;">Directions</button>
+                        </div>
+                    </div>
+                    
+                    <div class="camp-card">
+                        <div class="camp-date">Tomorrow - 8:00 AM to 4:00 PM</div>
+                        <div class="camp-ngo">Lions Club</div>
+                        <h3>Corporate Partnership Drive</h3>
+                        <p><strong>📍 Tidel Park IT Campus</strong></p>
+                        <p>Special drive for IT professionals</p>
+                        <p>🎯 Target: 300 units | Free health checkup</p>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-primary" onclick="preRegisterCamp('tidel-drive')">Pre-register</button>
+                            <button class="btn btn-outline" onclick="getCampDetails('tidel')" style="margin-left: 0.5rem;">Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation Form -->
+            <div class="section" id="donation-form-section" style="display: none;">
+                <h2 class="section-title">Schedule Your Donation</h2>
+                <p class="section-subtitle">Fill in your details to book an appointment</p>
+                
+                <form class="donation-form" onsubmit="submitDonationForm(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full-name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="full-name" name="fullName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="blood-type">Blood Type <span class="required">*</span></label>
+                            <select id="blood-type" name="bloodType" required>
+                                <option value="">Select Your Blood Type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="age">Age <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" min="18" max="65" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) <span class="required">*</span></label>
+                            <input type="number" id="weight" name="weight" min="45" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferred-date">Preferred Date <span class="required">*</span></label>
+                            <input type="date" id="preferred-date" name="preferredDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preferred-time">Preferred Time</label>
+                            <select id="preferred-time" name="preferredTime">
+                                <option value="">Select Time Slot</option>
+                                <option value="9:00-10:00">9:00 AM - 10:00 AM</option>
+                                <option value="10:00-11:00">10:00 AM - 11:00 AM</option>
+                                <option value="11:00-12:00">11:00 AM - 12:00 PM</option>
+                                <option value="2:00-3:00">2:00 PM - 3:00 PM</option>
+                                <option value="3:00-4:00">3:00 PM - 4:00 PM</option>
+                                <option value="4:00-5:00">4:00 PM - 5:00 PM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="location-preference">Location Preference</label>
+                            <select id="location-preference" name="locationPreference">
+                                <option value="">Select Preferred Location</option>
+                                <option value="hospital">Nearest Hospital</option>
+                                <option value="blood-bank">Blood Bank</option>
+                                <option value="ngo-camp">NGO Camp</option>
+                                <option value="mobile-unit">Mobile Donation Unit</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="address">Full Address <span class="required">*</span></label>
+                            <textarea id="address" name="address" placeholder="Enter your complete address for nearby location matching..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="medical-history">Medical History/Notes</label>
+                            <textarea id="medical-history" name="medicalHistory" placeholder="Any medical conditions, medications, or relevant information..."></textarea>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>
+                                <input type="checkbox" id="emergency-donor" name="emergencyDonor">
+                                Register me as an emergency donor (you'll be notified for urgent requests)
+                            </label>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label>
+                                <input type="checkbox" id="terms-consent" name="termsConsent" required>
+                                I agree to the <a href="#" style="color: #e53e3e;">donation guidelines</a> and consent to health screening <span class="required">*</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem;">
+                            <span id="submit-text">Schedule Donation</span>
+                            <span id="submit-loading" class="loading" style="display: none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Eligibility Checker -->
+            <div class="section">
+                <div class="eligibility-checker">
+                    <h2 style="text-align: center; margin-bottom: 1rem;">Donation Eligibility Guidelines</h2>
+                    <p style="text-align: center; opacity: 0.9; margin-bottom: 2rem;">
+                        Check if you meet the basic requirements for blood donation
+                    </p>
+                    
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>Age: 18-65 years</strong>
+                                <br>First-time donors: 18-60 years
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>Weight: Minimum 45 kg</strong>
+                                <br>For safe donation process
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>Good Health</strong>
+                                <br>No fever, cold, or illness
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>Gap Between Donations</strong>
+                                <br>Minimum 3 months since last donation
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>No Recent Travel</strong>
+                                <br>To malaria-endemic areas
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span class="checklist-icon">✅</span>
+                            <div>
+                                <strong>Valid ID Proof</strong>
+                                <br>Aadhaar, License, or Passport
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="checkEligibility()" style="background: rgba(255,255,255,0.2); border: 2px solid white;">
+                            Take Quick Eligibility Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: #2d3748; color: white; padding: 3rem 0; text-align: center;">
+        <div class="container">
+            <h3>BloodConnect</h3>
+            <p>Developed by Team Rac-a-Thon: Neevetha, Rakshita N, Shiv Rakshana R</p>
+            <p>&copy; 2025 BloodConnect. Saving lives through technology and community partnerships.</p>
+            <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="index.html" style="color: white; text-decoration: none;">Home</a>
+                <a href="#" style="color: white; text-decoration: none;">Donor Portal</a>
+                <a href="index.html#ngos" style="color: white; text-decoration: none;">NGO Partnership</a>
+                <a href="blood-banks.html" style="color: white; text-decoration: none;">Blood Bank Network</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script>
+        // Global variables
+        let formData = {};
+        let activeCamps = [
+            {
+                id: 'emergency-apollo',
+                name: 'Emergency Collection Drive',
+                ngo: 'Red Cross Society',
+                location: 'Apollo Hospital Parking',
+                urgent: true
+            },
+            {
+                id: 'community-drive',
+                name: 'Community Center Blood Drive',
+                ngo: 'Rotary Club Coimbatore',
+                location: 'Coimbatore Community Hall, RS Puram',
+                urgent: false
+            },
+            {
+                id: 'tidel-drive',
+                name: 'Corporate Partnership Drive',
+                ngo: 'Lions Club',
+                location: 'Tidel Park IT Campus',
+                urgent: false
+            }
+        ];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const minDate = new Date(today.getTime() + 24 * 60 * 60 * 1000); // Tomorrow
+            const maxDate = new Date(today.getTime() + 30 * 24 * 60 * 60 * 1000); // 30 days from now
+            
+            document.getElementById('preferred-date').min = minDate.toISOString().split('T')[0];
+            document.getElementById('preferred-date').max = maxDate.toISOString().split('T')[0];
+            
+            showNotification('Welcome to BloodConnect Donation Portal - Your contribution saves lives!');
+        });
+
+        // Show donation form
+        function showDonationForm() {
+            document.getElementById('donation-form-section').style.display = 'block';
+            document.getElementById('donation-form-section').scrollIntoView({ behavior: 'smooth' });
+            showNotification('Fill in your details to schedule your life-saving donation');
+        }
+
+        // Submit donation form
+        function submitDonationForm(event) {
+            event.preventDefault();
+            
+            // Show loading state
+            document.getElementById('submit-text').style.display = 'none';
+            document.getElementById('submit-loading').style.display = 'inline-block';
+            
+            // Collect form data
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // Validate form
+            if (!validateDonationForm(data)) {
+                document.getElementById('submit-text').style.display = 'inline-block';
+                document.getElementById('submit-loading').style.display = 'none';
+                return;
+            }
+            
+            // Simulate API call
+            setTimeout(() => {
+                document.getElementById('submit-text').style.display = 'inline-block';
+                document.getElementById('submit-loading').style.display = 'none';
+                
+                // Success animation
+                document.querySelector('.donation-form').classList.add('success-animation');
+                
+                showNotification(Donation scheduled successfully! SMS confirmation sent to ${data.phone});
+                
+                // Reset form after success
+                setTimeout(() => {
+                    form.reset();
+                    document.getElementById('donation-form-section').style.display = 'none';
+                    showNotification('Thank you for being a life saver! We\'ll send you a reminder 24 hours before your appointment.');
+                }, 2000);
+                
+            }, 2000);
+        }
+
+        // Validate donation form
+        function validateDonationForm(data) {
+            if (parseInt(data.age) < 18 || parseInt(data.age) > 65) {
+                showNotification('Age must be between 18-65 years for blood donation', 'error');
+                return false;
+            }
+            
+            if (parseInt(data.weight) < 45) {
+                showNotification('Minimum weight requirement is 45 kg for safe donation', 'error');
+                return false;
+            }
+            
+            if (!data.termsConsent) {
+                showNotification('Please accept the donation guidelines and consent', 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Find blood camps
+        function findBloodCamps() {
+            showNotification('Loading active blood camps in your area...');
+            document.getElementById('active-camps').scrollIntoView({ behavior: 'smooth' });
+            
+            setTimeout(() => {
+                showNotification('Found 3 active blood camps within 5km radius!');
+            }, 1500);
+        }
+
+        // Emergency donor registration
+        function emergencyDonor() {
+            showNotification('Emergency donor registration - You\'ll be contacted for urgent blood requirements');
+            
+            setTimeout(() => {
+                showNotification('Registration successful! You\'ll receive SMS alerts for critical blood needs in your area.');
+            }, 2000);
+        }
+
+        // Join blood camp
+        function joinCamp(campId) {
+            const camp = activeCamps.find(c => c.id === campId);
+            if (camp) {
+                showNotification(Registering for ${camp.name} - ${camp.ngo}. Confirmation SMS will be sent.);
+                
+                setTimeout(() => {
+                    showNotification(Registration confirmed! Location: ${camp.location}. Please carry valid ID.);
+                }, 2000);
+            }
+        }
+
+        // Pre-register for future camp
+        function preRegisterCamp(campId) {
+            showNotification('Pre-registering for tomorrow\'s corporate blood drive...');
+            
+            setTimeout(() => {
+                showNotification('Pre-registration successful! We\'ll send you the exact timing and requirements by evening.');
+            }, 2000);
+        }
+
+        // Get directions to camp
+        function getCampDirections(location) {
+            showNotification(Opening directions to ${location} location...);
+            
+            // Simulate opening maps
+            setTimeout(() => {
+                showNotification('Directions loaded! Estimated time: 15 minutes by car.');
+            }, 1000);
+        }
+
+        // Get camp details
+        function getCampDetails(campName) {
+            showNotification(Loading detailed information for ${campName} blood drive...);
+            
+            setTimeout(() => {
+                showNotification('Details: Free health checkup, refreshments provided, parking available, estimated waiting time: 30 minutes');
+            }, 1500);
+        }
+
+        // Check eligibility
+        function checkEligibility() {
+            showNotification('Starting quick eligibility assessment...');
+            
+            const questions = [
+                'Are you between 18-65 years old?',
+                'Do you weigh at least 45 kg?',
+                'Are you feeling healthy today?',
+                'Has it been at least 3 months since your last donation?'
+            ];
+            
+            setTimeout(() => {
+                const eligible = Math.random() > 0.2; // 80% chance of eligibility
+                
+                if (eligible) {
+                    showNotification('Great news! You appear eligible for blood donation. Please proceed with scheduling.');
+                } else {
+                    showNotification('Please consult with our medical team for eligibility assessment. Some conditions may require waiting period.', 'error');
+                }
+            }, 3000);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            // Set notification type
+            notification.className = notification ${type};
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Auto-hide donation form on outside click
+        document.addEventListener('click', function(event) {
+            const formSection = document.getElementById('donation-form-section');
+            if (formSection.style.display !== 'none' && 
+                !formSection.contains(event.target) && 
+                !event.target.closest('.action-card')) {
+                // Don't auto-hide to avoid frustrating users while filling form
+            }
+        });
+
+        // Form validation helpers
+        document.getElementById('phone')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 10) value = value.slice(0, 10);
+            e.target.value = value;
+        });
+
+        document.getElementById('age')?.addEventListener('input', function(e) {
+            const age = parseInt(e.target.value);
+            if (age && (age < 18 || age > 65)) {
+                e.target.style.borderColor = '#e53e3e';
+                showNotification('Age must be between 18-65 years', 'error');
+            } else {
+                e.target.style.borderColor = '#e2e8f0';
+            }
+        });
+
+        document.getElementById('weight')?.addEventListener('input', function(e) {
+            const weight = parseInt(e.target.value);
+            if (weight && weight < 45) {
+                e.target.style.borderColor = '#e53e3e';
+                showNotification('Minimum weight requirement is 45 kg', 'error');
+            } else {
+                e.target.style.borderColor = '#e2e8f0';
+            }
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

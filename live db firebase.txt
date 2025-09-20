@@ -1,0 +1,37 @@
+<script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "YOUR-API-KEY",
+    authDomain: "yourapp.firebaseapp.com",
+    databaseURL: "https://yourapp.firebaseio.com",
+    projectId: "yourapp",
+    storageBucket: "yourapp.appspot.com",
+    messagingSenderId: "xxxx",
+    appId: "xxxx"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // Live blood stock
+  db.ref("bloodStock").on("value", (snapshot) => {
+    const data = snapshot.val();
+    const bloodStock = document.getElementById("blood-stock");
+    bloodStock.innerHTML = "";
+    for (let type in data) {
+      bloodStock.innerHTML += `
+        <div style="display:flex; justify-content:space-between; margin-bottom:1rem;">
+          <span>${type}</span>
+          <span style="color:${data[type].color}; font-weight:bold;">${data[type].status}</span>
+        </div>
+      `;
+    }
+  });
+
+  // Live nearby donors
+  db.ref("donors/nearbyCount").on("value", (snapshot) => {
+    document.querySelector(".card:nth-child(2) p strong").innerText = snapshot.val();
+  });
+</script>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donor Login - BloodConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+    .login-container {
+      background: #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 100%;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #e53e3e, #c53030);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .btn-donor {
+      background: #e53e3e;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .btn-donor:hover {
+      background: #c53030;
+      color: white;
+    }
+    .form-floating .form-control:focus {
+      border-color: #e53e3e;
+      box-shadow: 0 0 0 0.2rem rgba(229, 62, 62, 0.25);
+    }
+    .alert-emergency {
+      background: linear-gradient(135deg, #ff416c, #ff4757);
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-container">
+      <!-- Header -->
+      <div class="login-header">
+        <h2>❤️ Donor Login</h2>
+        <p class="mb-0">Welcome back, Life Saver!</p>
+      </div>
+      
+      <!-- Emergency Alert -->
+      <div class="p-4">
+        <div class="alert alert-emergency mb-4">
+          <div class="d-flex align-items-center">
+            <div class="me-3" style="font-size: 2rem;">🚨</div>
+            <div>
+              <strong>Emergency Alert!</strong><br>
+              <small>O- blood needed urgently in your area</small>
+            </div>
+            <button class="btn btn-light btn-sm ms-auto">View</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="donorLoginForm">
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+            <label for="email">Email Address</label>
+          </div>
+          
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+            <label for="password">Password</label>
+          </div>
+          
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">
+                Remember me
+              </label>
+            </div>
+            <a href="#" class="text-decoration-none" style="color: #e53e3e;">Forgot password?</a>
+          </div>
+          
+          <button type="submit" class="btn btn-donor mb-3">
+            Login to Save Lives
+          </button>
+          
+          <!-- Quick Actions -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <button type="button" class="btn btn-outline-danger btn-sm w-100" onclick="quickEmergencyResponse()">
+                🚨 Emergency Response
+              </button>
+            </div>
+            <div class="col-6">
+              <button type="button" class="btn btn-outline-success btn-sm w-100" onclick="checkEligibility()">
+                ✅ Check Eligibility
+              </button>
+            </div>
+          </div>
+          
+          <div class="text-center">
+            <small class="text-muted">
+              New donor? <a href="donor-signup.html" class="text-decoration-none" style="color: #e53e3e;">Register here</a>
+            </small>
+          </div>
+        </form>
+
+        <!-- Stats Section -->
+        <div class="mt-4 p-3" style="background: #f8f9fa; border-radius: 10px;">
+          <div class="text-center">
+            <small class="text-muted d-block mb-2">Your Impact</small>
+            <div class="row">
+              <div class="col-4">
+                <div style="color: #e53e3e; font-weight: bold; font-size: 1.2rem;">5</div>
+                <small class="text-muted">Donations</small>
+              </div>
+              <div class="col-4">
+                <div style="color: #28a745; font-weight: bold; font-size: 1.2rem;">15</div>
+                <small class="text-muted">Lives Saved</small>
+              </div>
+              <div class="col-4">
+                <div style="color: #17a2b8; font-weight: bold; font-size: 1.2rem;">Gold</div>
+                <small class="text-muted">Status</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('donorLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = this.email.value;
+      const password = this.password.value;
+      
+      if (!email || !password) {
+        alert('Please fill in all fields');
+        return;
+      }
+      
+      // Simulate login process
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
+      
+      setTimeout(() => {
+        alert('Login successful! Welcome back, donor!');
+        // Redirect to donor dashboard
+        window.location.href = 'donor-dashboard.html';
+      }, 2000);
+    });
+
+    function quickEmergencyResponse() {
+      if (confirm('You will be redirected to respond to emergency blood requests in your area. Continue?')) {
+        window.location.href = 'emergency-response.html';
+      }
+    }
+
+    function checkEligibility() {
+      alert('Last donation: 65 days ago\nNext eligible date: Available now\nHealth status: Cleared for donation');
+    }
+  </script>
+</body>
+</html>

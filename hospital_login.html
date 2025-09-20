@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Login - BloodConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+    .login-container {
+      background: #fff;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .btn-hospital {
+      background: #2563eb;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .btn-hospital:hover {
+      background: #1d4ed8;
+      color: white;
+    }
+    .form-floating .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+    }
+    .alert-request {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+    .inventory-card {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+    .blood-stock {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .stock-level {
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .stock-high { background: #d1fae5; color: #065f46; }
+    .stock-low { background: #fee2e2; color: #991b1b; }
+    .stock-medium { background: #fef3c7; color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-container">
+      <!-- Header -->
+      <div class="login-header">
+        <h2>🏥 Hospital/Blood Bank Login</h2>
+        <p class="mb-0">Manage your blood inventory and requests</p>
+      </div>
+      
+      <!-- Content -->
+      <div class="p-4">
+        <!-- Blood Requests Alert -->
+        <div class="alert alert-request mb-4">
+          <div class="d-flex align-items-center">
+            <div class="me-3" style="font-size: 2rem;">📋</div>
+            <div class="flex-grow-1">
+              <strong>New Blood Requests</strong><br>
+              <small>3 urgent requests from nearby locations</small>
+            </div>
+            <button class="btn btn-light btn-sm">View All</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Login Form -->
+          <div class="col-md-7">
+            <form id="hospitalLoginForm">
+              <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" name="email" placeholder="name@hospital.com" required>
+                <label for="email">Institution Email</label>
+              </div>
+              
+              <div class="form-floating mb-3">
+                <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                <label for="password">Password</label>
+              </div>
+              
+              <div class="form-floating mb-3">
+                <select class="form-control" id="department" name="department">
+                  <option value="">Select Department</option>
+                  <option value="blood-bank">Blood Bank</option>
+                  <option value="emergency">Emergency Department</option>
+                  <option value="surgery">Surgery Department</option>
+                  <option value="admin">Administration</option>
+                </select>
+                <label for="department">Department (Optional)</label>
+              </div>
+              
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMe">
+                  <label class="form-check-label" for="rememberMe">
+                    Remember me
+                  </label>
+                </div>
+                <a href="#" class="text-decoration-none" style="color: #2563eb;">Forgot password?</a>
+              </div>
+              
+              <button type="submit" class="btn btn-hospital mb-3">
+                Access Dashboard
+              </button>
+              
+              <!-- Quick Actions -->
+              <div class="row g-2 mb-3">
+                <div class="col-12">
+                  <button type="button" class="btn btn-outline-danger btn-sm w-100" onclick="createUrgentRequest()">
+                    🚨 Create Urgent Request
+                  </button>
+                </div>
+              </div>
+              
+              <div class="text-center">
+                <small class="text-muted">
+                  New institution? <a href="hospital-signup.html" class="text-decoration-none" style="color: #2563eb;">Register here</a>
+                </small>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quick Blood Stock Overview -->
+          <div class="col-md-5">
+            <div class="inventory-card">
+              <h6 class="mb-3" style="color: #2563eb;">Quick Stock Overview</h6>
+              
+              <div class="blood-stock">
+                <span>A+ Blood</span>
+                <span class="stock-level stock-high">High</span>
+              </div>
+              
+              <div class="blood-stock">
+                <span>O- Blood</span>
+                <span class="stock-level stock-low">Critical</span>
+              </div>
+              
+              <div class="blood-stock">
+                <span>B+ Blood</span>
+                <span class="stock-level stock-medium">Medium</span>
+              </div>
+              
+              <div class="blood-stock">
+                <span>AB- Blood</span>
+                <span class="stock-level stock-high">High</span>
+              </div>
+              
+              <hr class="my-3">
+              
+              <div class="text-center">
+                <small class="text-muted">Last updated: 10 minutes ago</small>
+              </div>
+            </div>
+
+            <!-- Today's Stats -->
+            <div class="inventory-card">
+              <h6 class="mb-3" style="color: #2563eb;">Today's Activity</h6>
+              
+              <div class="row text-center">
+                <div class="col-6">
+                  <div style="color: #2563eb; font-weight: bold; font-size: 1.5rem;">12</div>
+                  <small class="text-muted">Collections</small>
+                </div>
+                <div class="col-6">
+                  <div style="color: #dc2626; font-weight: bold; font-size: 1.5rem;">8</div>
+                  <small class="text-muted">Requests</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('hospitalLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const email = this.email.value;
+      const password = this.password.value;
+      
+      if (!email || !password) {
+        alert('Please fill in all required fields');
+        return;
+      }
+      
+      // Simulate login process
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
+      
+      setTimeout(() => {
+        alert('Login successful! Welcome to your hospital dashboard.');
+        // Redirect to hospital dashboard
+        window.location.href = 'hospital-dashboard.html';
+      }, 2000);
+    });
+
+    function createUrgentRequest() {
+      if (confirm('Create an urgent blood request that will be sent to all compatible donors in your area?')) {
+        alert('Urgent blood request created successfully! Donors in your area have been notified.');
+        // In real app, this would create an urgent request
+      }
+    }
+
+    // Simulate real-time stock updates
+    function updateStockDisplay() {
+      const stockLevels = document.querySelectorAll('.stock-level');
+      // This would normally fetch real data from server
+      console.log('Stock levels updated');
+    }
+
+    // Update stock every 30 seconds (in real app)
+    setInterval(updateStockDisplay, 30000);
+  </script>
+</body>
+</html>

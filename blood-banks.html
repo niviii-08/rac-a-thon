@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Blood - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .donation-hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .eligibility-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .eligibility-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .eligibility-checklist {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+        }
+
+        .checklist-item.warning {
+            border-left-color: #ed8936;
+        }
+
+        .checklist-item.danger {
+            border-left-color: #e53e3e;
+        }
+
+        .quick-check {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .check-form {
+            margin-top: 2rem;
+        }
+
+        .check-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .check-question label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .donation-process {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .appointment-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .appointment-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.1);
+        }
+
+        .benefits-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .gamification-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .badge-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            border: 3px solid #48bb78;
+        }
+
+        .result-card.not-eligible {
+            border-color: #e53e3e;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .eligibility-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-form {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">BloodConnect</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="find-donors.html">Find Donors</a></li>
+                <li><a href="blood-banks.html">Blood Banks</a></li>
+                <li><a href="donate.html" class="active">Donate</a></li>
+                <li><a href="emergency.html">Emergency</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Donate Blood, Save Lives</h1>
+                <p>Be a hero - Every donation can save up to 3 lives</p>
+            </div>
+
+            <!-- Hero Section -->
+            <section class="donation-hero">
+                <h2 style="color: #333; margin-bottom: 2rem;">Make a Difference Today</h2>
+                <p style="font-size: 1.2rem; color: #666; margin-bottom: 2rem;">
+                    Join thousands of donors who have already saved lives through BloodConnect
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">1,247</div>
+                        <div>Lives Saved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3,891</div>
+                        <div>Active Donors</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div>Blood Banks</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div>Emergency Support</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eligibility Check Section -->
+            <section class="eligibility-section">
+                <h2 style="color: #333; margin-bottom: 2rem; text-align: center;">Check Your Eligibility</h2>
+                
+                <div class="eligibility-grid">
+                    <div class="eligibility-checklist">
+                        <h3 style="margin-bottom: 1.5rem; color: #333;">Basic Requirements</h3>
+                        
+                        <div class="checklist-item">
+                            <span style="color: #48bb78; font-size: 1.5rem;">✓</span>
+                            <div>
+                                <strong>Age:</strong> 18-65 years old
+                                <p style="font-size: 0.9rem; color: #666;">First-time donors: 18-60 years</p>
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span style="color: #48bb78; font-size: 1.5rem;">✓</span>
+                            <div>
+                                <strong>Weight:</strong> Minimum 50 kg (110 lbs)
+                                <p style="font-size: 0.9rem; color: #666;">Ensures donor safety</p>
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item">
+                            <span style="color: #48bb78; font-size: 1.5rem;">✓</span>
+                            <div>
+                                <strong>Health:</strong> Good general health
+                                <p style="font-size: 0.9rem; color: #666;">No cold, flu, or infections</p>
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item warning">
+                            <span style="color: #ed8936; font-size: 1.5rem;">⚠</span>
+                            <div>
+                                <strong>Last Donation:</strong> At least 3 months ago
+                                <p style="font-size: 0.9rem; color: #666;">56 days for whole blood</p>
+                            </div>
+                        </div>
+                        
+                        <div class="checklist-item danger">
+                            <span style="color: #e53e3e; font-size: 1.5rem;">✗</span>
+                            <div>
+                                <strong>Restrictions:</strong> No recent tattoos, piercings, or travel to certain areas
+                                <p style="font-size: 0.9rem; color: #666;">Ask us about specific restrictions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-check">
+                        <h3 style="margin-bottom: 1.5rem;">Quick Eligibility Check</h3>
+                        
+                        <div class="check-form">
+                            <div class="check-question">
+                                <label>Are you between 18-65 years old?</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="age" value="yes"> Yes</label>
+                                    <label><input type="radio" name="age" value="no"> No</label>
+                                </div>
+                            </div>
+                            
+                            <div class="check-question">
+                                <label>Do you weigh at least 50 kg?</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="weight" value="yes"> Yes</label>
+                                    <label><input type="radio" name="weight" value="no"> No</label>
+                                </div>
+                            </div>
+                            
+                            <div class="check-question">
+                                <label>Are you in good health today?</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="health" value="yes"> Yes</label>
+                                    <label><input type="radio" name="health" value="no"> No</label>
+                                </div>
+                            </div>
+                            
+                            <div class="check-question">
+                                <label>Has it been at least 3 months since your last donation?</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="lastDonation" value="yes"> Yes</label>
+                                    <label><input type="radio" name="lastDonation" value="no"> No</label>
+                                    <label><input type="radio" name="lastDonation" value="first"> First time</label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" onclick="checkEligibility()" style="width: 100%; margin-top: 1rem;">
+                                Check My Eligibility
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="eligibility-result" style="display: none;"></div>
+            </section>
+
+            <!-- Donation Process -->
+            <section class="donation-process">
+                <h2 style="color: #333; margin-bottom: 1rem; text-align: center;">The Donation Process</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                    Simple, safe, and takes only 45-60 minutes of your time
+                </p>
+                
+                <div class="process-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Registration</h4>
+                        <p>Aadhaar verification, health questionnaire, and basic information</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Health Screening</h4>
+                        <p>Mini health exam including blood pressure, temperature, and hemoglobin check</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Donation</h4>
+                        <p>The actual donation takes 8-10 minutes. Relax and save lives!</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h4>Recovery</h4>
+                        <p>Rest for 10-15 minutes, enjoy refreshments, and receive your donor certificate</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Book Appointment -->
+            <section class="appointment-section">
+                <h2 style="color: #333; margin-bottom: 1rem; text-align: center;">Book Your Donation Appointment</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                    Schedule your donation at a convenient time and location
+                </p>
+                
+                <div class="appointment-form">
+                    <div class="form-group">
+                        <label for="donor-name">Full Name</label>
+                        <input type="text" id="donor-name" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donor-phone">Phone Number</label>
+                        <input type="tel" id="donor-phone" placeholder="+91-XXXXXXXXXX" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donor-email">Email Address</label>
+                        <input type="email" id="donor-email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donor-blood-type">Blood Type</label>
+                        <select id="donor-blood-type" required>
+                            <option value="">Select your blood type</option>
+                            <option value="A+">A+ (A Positive)</option>
+                            <option value="A-">A- (A Negative)</option>
+                            <option value="B+">B+ (B Positive)</option>
+                            <option value="B-">B- (B Negative)</option>
+                            <option value="AB+">AB+ (AB Positive)</option>
+                            <option value="AB-">AB- (AB Negative)</option>
+                            <option value="O+">O+ (O Positive)</option>
+                            <option value="O-">O- (O Negative)</option>
+                            <option value="unknown">I don't know</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferred-location">Preferred Location</label>
+                        <select id="preferred-location" required>
+                            <option value="">Select location</option>
+                            <option value="coimbatore-medical">Coimbatore Medical College</option>
+                            <option value="ganga-hospital">Ganga Hospital</option>
+                            <option value="kmc-hospital">Kovai Medical Center</option>
+                            <option value="psg-hospital">PSG Hospital</option>
+                            <option value="sri-ramakrishna">Sri Ramakrishna Hospital</option>
+                            <option value="mobile-camp">Mobile Donation Camp</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferred-date">Preferred Date</label>
+                        <input type="date" id="preferred-date" required min="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferred-time">Preferred Time</label>
+                        <select id="preferred-time" required>
+                            <option value="">Select time</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="special-notes">Special Notes (Optional)</label>
+                        <textarea id="special-notes" rows="3" placeholder="Any special requirements or notes..."></textarea>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="bookAppointment()" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 2rem;">
+                    🩸 Book My Donation Appointment
+                </button>
+            </section>
+
+            <!-- Benefits of Donating -->
+            <section class="benefits-section">
+                <h2 style="color: #333; margin-bottom: 1rem; text-align: center;">Benefits of Blood Donation</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                    Donating blood is not just good for recipients - it's good for you too!
+                </p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">❤️</div>
+                        <h4>Health Check</h4>
+                        <p>Free mini health screening including blood pressure, temperature, and hemoglobin levels</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🩺</div>
+                        <h4>Disease Detection</h4>
+                        <p>Your blood is tested for infections like HIV, Hepatitis B & C, and syphilis</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💪</div>
+                        <h4>Burn Calories</h4>
+                        <p>Donating one unit of blood burns approximately 650 calories</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔄</div>
+                        <h4>Cell Regeneration</h4>
+                        <p>Stimulates production of new blood cells, keeping your system healthy</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🧠</div>
+                        <h4>Mental Wellness</h4>
+                        <p>Feel good knowing you've helped save lives and made a difference</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <h4>Reduced Disease Risk</h4>
+                        <p>Regular donation may reduce risk of heart disease and certain cancers</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gamification Section -->
+            <section class="gamification-section">
+                <h2 style="margin-bottom: 1rem; text-align: center;">Donor Rewards & Recognition</h2>
+                <p style="text-align: center; opacity: 0.9; margin-bottom: 2rem;">
+                    Earn badges, points, and recognition for your life-saving contributions
+                </p>
+                
+                <div class="badges-grid">
+                    <div class="badge-card">
+                        <div class="badge-icon">🥇</div>
+                        <h4>First Timer</h4>
+                        <p>Complete your first donation</p>
+                    </div>
+                    <div class="badge-card">
+                        <div class="badge-icon">🌟</div>
+                        <h4>Regular Hero</h4>
+                        <p>Donate 5 times in a year</p>
+                    </div>
+                    <div class="badge-card">
+                        <div class="badge-icon">🏆</div>
+                        <h4>Life Saver</h4>
+                        <p>Reach 25 total donations</p>
+                    </div>
+                    <div class="badge-card">
+                        <div class="badge-icon">💎</div>
+                        <h4>Diamond Donor</h4>
+                        <p>Complete 50 donations</p>
+                    </div>
+                    <div class="badge-card">
+                        <div class="badge-icon">👑</div>
+                        <h4>Royal Donor</h4>
+                        <p>100+ donations milestone</p>
+                    </div>
+                    <div class="badge-card">
+                        <div class="badge-icon">🚨</div>
+                        <h4>Emergency Hero</h4>
+                        <p>Respond to 10 emergencies</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script>
+        // Set minimum date to tomorrow
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('preferred-date');
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            dateInput.min = tomorrow.toISOString().split('T')[0];
+        });
+
+        function checkEligibility() {
+            const age = document.querySelector('input[name="age"]:checked')?.value;
+            const weight = document.querySelector('input[name="weight"]:checked')?.value;
+            const health = document.querySelector('input[name="health"]:checked')?.value;
+            const lastDonation = document.querySelector('input[name="lastDonation"]:checked')?.value;
+            
+            if (!age || !weight || !health || !lastDonation) {
+                showNotification('Please answer all questions to check eligibility');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('eligibility-result');
+            let isEligible = true;
+            let messages = [];
+            
+            if (age === 'no') {
+                isEligible = false;
+                messages.push('Age requirement not met (18-65 years)');
+            }
+            
+            if (weight === 'no') {
+                isEligible = false;
+                messages.push('Minimum weight requirement not met (50 kg)');
+            }
+            
+            if (health === 'no') {
+                isEligible = false;
+                messages.push('Must be in good health to donate');
+            }
+            
+            if (lastDonation === 'no') {
+                isEligible = false;
+                messages.push('Must wait at least 3 months between donations');
+            }
+            
+            if (isEligible) {
+                resultDiv.innerHTML = `
+                    <div class="result-card">
+                        <h3 style="color: #48bb78; margin-bottom: 1rem;">🎉 You're Eligible to Donate!</h3>
+                        <p>Great news! You meet all the basic requirements for blood donation.</p>
+                        <p style="margin-top: 1rem;">Ready to save lives? Book your appointment below!</p>
+                        <button class="btn btn-primary" onclick="scrollToAppointment()" style="margin-top: 1rem;">
+                            Book Appointment Now
+                        </button>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="result-card not-eligible">
+                        <h3 style="color: #e53e3e; margin-bottom: 1rem;">❌ Not Eligible Currently</h3>
+                        <p>Based on your answers, you're not eligible to donate at this time:</p>
+                        <ul style="text-align: left; margin: 1rem 0;">
+                            ${messages.map(msg => `<li>${msg}</li>`).join('')}
+                        </ul>
+                        <p>Please consult with our medical team for specific questions about eligibility.</p>
+                        <button class="btn btn-primary" onclick="contactSupport()" style="margin-top: 1rem;">
+                            Contact Support
+                        </button>
+                    </div>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToAppointment() {
+            document.querySelector('.appointment-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function contactSupport() {
+            showNotification('Redirecting to support... Phone: +91-422-BLOODCONNECT');
+        }
+
+        function bookAppointment() {
+            const name = document.getElementById('donor-name').value;
+            const phone = document.getElementById('donor-phone').value;
+            const email = document.getElementById('donor-email').value;
+            const bloodType = document.getElementById('donor-blood-type').value;
+            const location = document.getElementById('preferred-location').value;
+            const date = document.getElementById('preferred-date').value;
+            const time = document.getElementById('preferred-time').value;
+            
+            if (!name || !phone || !email || !bloodType || !location || !date || !time) {
+                showNotification('Please fill in all required fields');
+                return;
+            }
+            
+            // Simulate booking process
+            showNotification('Booking your appointment...');
+            
+            setTimeout(() => {
+                showNotification('🎉 Appointment booked successfully! Check your email for confirmation.');
+                
+                // Clear form
+                document.getElementById('donor-name').value = '';
+                document.getElementById('donor-phone').value = '';
+                document.getElementById('donor-email').value = '';
+                document.getElementById('donor-blood-type').value = '';
+                document.getElementById('preferred-location').value = '';
+                document.getElementById('preferred-date').value = '';
+                document.getElementById('preferred-time').value = '';
+                document.getElementById('special-notes').value = '';
+                
+                // Show confirmation
+                setTimeout(() => {
+                    showNotification('Appointment details sent via SMS and Email. See you soon, hero! 🩸');
+                }, 3000);
+            }, 2000);
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

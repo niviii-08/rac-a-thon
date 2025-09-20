@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Registration - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #e53e3e;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e53e3e;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 0.2rem;
+            accent-color: #e53e3e;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.4);
+        }
+
+        .form-actions {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-header h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="enhanced_bloodconnect_with_ngos.html">Home</a>
+                    <a href="donor_signup.html">Individual Signup</a>
+                    <a href="login.html">Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1>NGO Partner Registration</h1>
+                <p>Join our network of verified organizations to organize blood donation camps and save lives.</p>
+            </div>
+
+            <form id="ngoRegistrationForm">
+                <!-- 🏢 Organization -->
+                <div class="form-section">
+                    <h3 class="section-title">🏢 Organization Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orgName">Organization Name <span class="required">*</span></label>
+                            <input type="text" id="orgName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orgType">Organization Type <span class="required">*</span></label>
+                            <select id="orgType" required>
+                                <option value="">Select Type</option>
+                                <option value="ngo">NGO</option>
+                                <option value="charity">Registered Charity</option>
+                                <option value="foundation">Foundation</option>
+                                <option value="trust">Trust</option>
+                                <option value="society">Society</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regNumber">Registration Number <span class="required">*</span></label>
+                            <input type="text" id="regNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="establishedYear">Established Year <span class="required">*</span></label>
+                            <input type="number" id="establishedYear" required min="1900" max="2025">
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="description">Organization Description <span class="required">*</span></label>
+                            <textarea id="description" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📍 Contact -->
+                <div class="form-section">
+                    <h3 class="section-title">📍 Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State <span class="required">*</span></label>
+                            <select id="state" required>
+                                <option value="">Select State</option>
+                                <option value="tamil-nadu">Tamil Nadu</option>
+                                <option value="kerala">Kerala</option>
+                                <option value="karnataka">Karnataka</option>
+                                <option value="maharashtra">Maharashtra</option>
+                                <option value="gujarat">Gujarat</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Contact Phone <span class="required">*</span></label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Official Email <span class="required">*</span></label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="address">Complete Address <span class="required">*</span></label>
+                            <textarea id="address" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 👤 Representative -->
+                <div class="form-section">
+                    <h3 class="section-title">👤 Authorized Representative</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="repName">Representative Name <span class="required">*</span></label>
+                            <input type="text" id="repName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="repDesignation">Designation <span class="required">*</span></label>
+                            <input type="text" id="repDesignation" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="repPhone">Representative Phone <span class="required">*</span></label>
+                            <input type="tel" id="repPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="repEmail">Representative Email <span class="required">*</span></label>
+                            <input type="email" id="repEmail" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🩸 Experience -->
+                <div class="form-section">
+                    <h3 class="section-title">🩸 Blood Camp Experience</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="campExperience">Previous Experience <span class="required">*</span></label>
+                            <select id="campExperience" required>
+                                <option value="">Select Experience</option>
+                                <option value="none">First time organizing</option>
+                                <option value="1-5">1-5 camps organized</option>
+                                <option value="6-15">6-15 camps organized</option>
+                                <option value="16+">16+ camps organized</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="annualCamps">Planned Camps Per Year <span class="required">*</span></label>
+                            <select id="annualCamps" required>
+                                <option value="">Select Frequency</option>
+                                <option value="1-2">1-2 camps per year</option>
+                                <option value="3-6">3-6 camps per year</option>
+                                <option value="7-12">Monthly camps</option>
+                                <option value="13+">More than 12 per year</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="form-group">
+                            <label for="targetAreas">Target Areas for Camps</label>
+                            <input type="text" id="targetAreas">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <strong>Terms and Conditions</strong> and confirm all info is
+                        accurate.</label>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js"></script>
+    <script>
+        const { createClient } = supabase;
+        const supabaseUrl = "https://xfjpxsoltbazpisjrydo.supabase.co"; // replace
+        const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmanB4c29sdGJhenBpc2pyeWRvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc3ODYyNTgsImV4cCI6MjA3MzM2MjI1OH0.mgDmT7ImVfsZAhVVLhHiTTpkhht6fU8Amfu9WXFrD-c"; // replace
+        const db = createClient(supabaseUrl, supabaseKey);
+
+        document.getElementById("ngoRegistrationForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const orgName = document.getElementById("orgName").value;
+            const orgType = document.getElementById("orgType").value;
+            const regNumber = document.getElementById("regNumber").value;
+            const establishedYear = document.getElementById("establishedYear").value;
+            const description = document.getElementById("description").value;
+
+            const city = document.getElementById("city").value;
+            const state = document.getElementById("state").value;
+            const phone = document.getElementById("phone").value;
+            const email = document.getElementById("email").value;
+            const address = document.getElementById("address").value;
+
+            const repName = document.getElementById("repName").value;
+            const repDesignation = document.getElementById("repDesignation").value;
+            const repPhone = document.getElementById("repPhone").value;
+            const repEmail = document.getElementById("repEmail").value;
+
+            const campExperience = document.getElementById("campExperience").value;
+            const annualCamps = document.getElementById("annualCamps").value;
+            const targetAreas = document.getElementById("targetAreas").value;
+
+            try {
+                await db.from("organizations").insert([
+                    { reg_number: regNumber, org_name: orgName, org_type: orgType, established_year: establishedYear, description }
+                ]);
+
+                await db.from("organization_contacts").insert([
+                    { reg_number: regNumber, city, state, phone, email, address }
+                ]);
+
+                await db.from("organization_representatives").insert([
+                    { reg_number: regNumber, name: repName, designation: repDesignation, phone: repPhone, email: repEmail }
+                ]);
+
+                await db.from("experience_camps").insert([
+                    { reg_number: regNumber, previous_experience: campExperience, planned_camps_per_year: annualCamps, target_areas: targetAreas }
+                ]);
+
+                alert("✅ NGO Registration submitted successfully!");
+                e.target.reset();
+            } catch (err) {
+                alert("❌ Error: " + err.message);
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Blood Response - BloodConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e53e3e;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: #e53e3e;
+            color: white;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .emergency-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .emergency-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .active-emergencies {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .emergency-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 6px solid;
+            position: relative;
+        }
+
+        .emergency-card.critical {
+            border-color: #e53e3e;
+            background: linear-gradient(135deg, #fff, #ffe6e6);
+        }
+
+        .emergency-card.urgent {
+            border-color: #ff8c00;
+            background: linear-gradient(135deg, #fff, #fff3e6);
+        }
+
+        .emergency-header-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-info h3 {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergency-time {
+            background: rgba(229, 62, 62, 0.1);
+            color: #e53e3e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blood-requirement {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .blood-type-large {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .requirement-details {
+            flex: 1;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(79, 172, 254, 0.1);
+            border-radius: 8px;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-emergency {
+            background: linear-gradient(135deg, #e53e3e, #c53030);
+            color: white;
+            font-size: 1.1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(229, 62, 62, 0.5); }
+            to { box-shadow: 0 0 20px rgba(229, 62, 62, 0.8); }
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .action-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .helpline-section {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .helpline-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .emergency-header h1 { font-size: 2rem; }
+            .emergency-header-card { flex-direction: column; gap: 1rem; }
+            .blood-requirement { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">BloodConnect</a>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="donors.html">Donors</a>
+                    <a href="blood-banks.html">Blood Banks</a>
+                    <a href="ngo_signup_page.html">NGO Portal</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="emergency-header">
+                <h1>Emergency Blood Response</h1>
+                <p>Critical blood requirements requiring immediate attention</p>
+                <p style="font-size: 0.9rem; opacity: 0.9;">Last updated: <span id="lastUpdate"></span></p>
+            </div>
+
+            <div class="active-emergencies">
+                <div class="emergency-card critical">
+                    <div class="emergency-header-card">
+                        <div class="emergency-info">
+                            <h3>Critical Emergency - Government Hospital</h3>
+                            <p>Road accident victim requires immediate transfusion</p>
+                        </div>
+                        <div class="emergency-time">15 mins ago</div>
+                    </div>
+
+                    <div class="blood-requirement">
+                        <div class="blood-type-large">O-</div>
+                        <div class="requirement-details">
+                            <p><strong>Required:</strong> 4 units immediately</p>
+                            <p><strong>Patient:</strong> Male, 28 years, Multiple trauma</p>
+                            <p><strong>Location:</strong> GGH Emergency Ward, ICU-3</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-details">
+                        <div><strong>Contact:</strong> Dr. Ramesh Kumar</div>
+                        <div><strong>Phone:</strong> +91 422 2530001</div>
+                        <div><strong>Hospital:</strong> Government General Hospital</div>
+                        <div><strong>Distance:</strong> 1.2 km from you</div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-emergency" onclick="respondToEmergency('O-', 'Government General Hospital', 'GGH Emergency Ward, ICU-3', 'Dr. Ramesh Kumar', '+91 422 2530001', 'Road accident victim, Male 28 years, Multiple trauma', '4 units immediately', 'critical')">Respond Now</button>
+                        <button class="btn btn-secondary" onclick="shareEmergency('Critical Emergency - Government Hospital', 'O-', 'Road accident victim requires immediate transfusion', 'GGH Emergency Ward, ICU-3')">Share with Network</button>
+                        <button class="btn" style="background: #f0f7ff; color: #4facfe;" onclick="getDirections('Government General Hospital, Coimbatore')">Get Directions</button>
+                    </div>
+                </div>
+
+                <div class="emergency-card urgent">
+                    <div class="emergency-header-card">
+                        <div class="emergency-info">
+                            <h3>Urgent Request - KMCH Hospital</h3>
+                            <p>Surgery patient needs blood for operation</p>
+                        </div>
+                        <div class="emergency-time">32 mins ago</div>
+                    </div>
+
+                    <div class="blood-requirement">
+                        <div class="blood-type-large">B-</div>
+                        <div class="requirement-details">
+                            <p><strong>Required:</strong> 2 units within 2 hours</p>
+                            <p><strong>Patient:</strong> Female, 45 years, Cardiac surgery</p>
+                            <p><strong>Location:</strong> KMCH Operation Theater - 2</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-details">
+                        <div><strong>Contact:</strong> Dr. Priya Menon</div>
+                        <div><strong>Phone:</strong> +91 422 4000911</div>
+                        <div><strong>Hospital:</strong> KMCH Hospital</div>
+                        <div><strong>Distance:</strong> 2.8 km from you</div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-emergency" onclick="respondToEmergency('B-', 'KMCH Hospital', 'KMCH Operation Theater - 2', 'Dr. Priya Menon', '+91 422 4000911', 'Female 45 years, Cardiac surgery', '2 units within 2 hours', 'urgent')">Respond Now</button>
+                        <button class="btn btn-secondary" onclick="shareEmergency('Urgent Request - KMCH Hospital', 'B-', 'Surgery patient needs blood for operation', 'KMCH Operation Theater - 2')">Share with Network</button>
+                        <button class="btn" style="background: #f0f7ff; color: #4facfe;" onclick="getDirections('KMCH Hospital, Coimbatore')">Get Directions</button>
+                    </div>
+                </div>
+
+                <div class="emergency-card urgent">
+                    <div class="emergency-header-card">
+                        <div class="emergency-info">
+                            <h3>Blood Camp Emergency - Red Cross</h3>
+                            <p>Mass casualty event requires multiple donors</p>
+                        </div>
+                        <div class="emergency-time">1 hour ago</div>
+                    </div>
+
+                    <div class="blood-requirement">
+                        <div class="blood-type-large">ALL</div>
+                        <div class="requirement-details">
+                            <p><strong>Required:</strong> 20+ units, all blood types</p>
+                            <p><strong>Situation:</strong> Bus accident, multiple casualties</p>
+                            <p><strong>Location:</strong> Community Center Blood Camp</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-details">
+                        <div><strong>Contact:</strong> Red Cross Emergency Team</div>
+                        <div><strong>Phone:</strong> +91 422 2345678</div>
+                        <div><strong>Location:</strong> RS Puram Community Center</div>
+                        <div><strong>Distance:</strong> 3.5 km from you</div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-emergency" onclick="respondToEmergency('ALL', 'Red Cross Emergency Team', 'RS Puram Community Center', 'Red Cross Emergency Coordinator', '+91 422 2345678', 'Bus accident, multiple casualties', '20+ units, all blood types', 'mass-casualty')">Join Emergency Camp</button>
+                        <button class="btn btn-secondary" onclick="shareEmergency('Blood Camp Emergency - Red Cross', 'ALL', 'Mass casualty event requires multiple donors', 'RS Puram Community Center')">Mobilize Team</button>
+                        <button class="btn" style="background: #f0f7ff; color: #4facfe;" onclick="getDirections('RS Puram Community Center, Coimbatore')">Get Directions</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <div class="action-card">
+                    <div class="action-icon">🩸</div>
+                    <h3>I Can Donate Now</h3>
+                    <p>Register your immediate availability for emergency donations</p>
+                    <button class="btn btn-emergency" style="margin-top: 1rem;" onclick="registerAvailability()">Register Availability</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">🚗</div>
+                    <h3>Emergency Transport</h3>
+                    <p>Offer transportation for donors or blood units</p>
+                    <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="offerTransport()">Offer Transport</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">📢</div>
+                    <h3>Spread the Word</h3>
+                    <p>Share emergency requests with your network</p>
+                    <button class="btn" style="background: #4facfe; color: white; margin-top: 1rem;" onclick="shareAllEmergencies()">Share Emergency</button>
+                </div>
+
+                <div class="action-card">
+                    <div class="action-icon">🏥</div>
+                    <h3>Report Emergency</h3>
+                    <p>Report a new emergency blood requirement</p>
+                    <button class="btn" style="background: #ff8c00; color: white; margin-top: 1rem;" onclick="reportEmergency()">Report Emergency</button>
+                </div>
+            </div>
+
+            <div class="helpline-section">
+                <h3>24/7 Emergency Helpline</h3>
+                <div class="helpline-number">1800-BLOOD-911</div>
+                <p>Call for immediate emergency blood assistance</p>
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 1rem;">
+                    Available in Tamil, English, and Hindi | Trained emergency coordinators
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateTimestamp() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = now.toLocaleTimeString();
+        }
+
+        // Main emergency response function with WhatsApp integration
+        function respondToEmergency(bloodType, hospital, location, doctorName, phone, patientInfo, requirement, urgency) {
+            let message;
+            let urgencyEmoji;
+            
+            switch(urgency) {
+                case 'critical':
+                    urgencyEmoji = '🚨🚨🚨';
+                    break;
+                case 'urgent':
+                    urgencyEmoji = '⚡';
+                    break;
+                case 'mass-casualty':
+                    urgencyEmoji = '🆘';
+                    break;
+                default:
+                    urgencyEmoji = '🩸';
+            }
+
+            if (urgency === 'mass-casualty') {
+                message = `${urgencyEmoji} MASS CASUALTY EMERGENCY ${urgencyEmoji}
+
+I'm responding to the emergency blood drive for the bus accident.
+
+VOLUNTEER DETAILS:
+- Ready to donate immediately
+- Can mobilize my network
+- Available for immediate response
+
+EMERGENCY DETAILS:
+- Blood Type Needed: ${bloodType}
+- Location: ${location}
+- Contact: ${doctorName}
+- Situation: ${patientInfo}
+- Requirement: ${requirement}
+
+I'm coming to help! Please confirm exact location and any specific instructions.
+
+Via BloodConnect Emergency Response`;
+            } else {
+                message = `${urgencyEmoji} EMERGENCY BLOOD DONATION RESPONSE ${urgencyEmoji}
+
+I'm responding to your emergency blood request and can donate immediately.
+
+DONOR AVAILABILITY:
+✅ Ready to donate RIGHT NOW
+✅ Can reach hospital within 30 minutes
+✅ Healthy and eligible for donation
+
+EMERGENCY DETAILS:
+- Blood Type: ${bloodType}
+- Hospital: ${hospital}
+- Location: ${location}
+- Doctor: ${doctorName}
+- Patient: ${patientInfo}
+- Needed: ${requirement}
+
+Please confirm if you still need the donation and provide any specific instructions for arrival.
+
+URGENT - Please respond ASAP!
+
+Via BloodConnect Emergency Response`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            const cleanPhone = phone.replace(/[^\d]/g, '');
+            const whatsappURL = `https://wa.me/91${cleanPhone}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Show confirmation
+            setTimeout(() => {
+                alert(`Emergency response sent to ${hospital}! WhatsApp message delivered to ${doctorName}.`);
+            }, 500);
+        }
+
+        // Share emergency with network
+        function shareEmergency(title, bloodType, description, location) {
+            const message = `🚨 URGENT BLOOD EMERGENCY 🚨
+
+${title}
+
+Blood Type Needed: ${bloodType}
+Description: ${description}
+Location: ${location}
+
+We need immediate help! If you can donate or know someone who can, please respond immediately.
+
+Lives depend on our quick action!
+
+Share this message with everyone you know who might be able to help.
+
+Emergency Helpline: 1800-BLOOD-911
+
+#BloodConnect #EmergencyBloodDonation #SaveLives`;
+
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Create sharing options
+            const shareText = `Sharing emergency blood request with your network...`;
+            
+            // For demo - in real app, you might want to show a modal with sharing options
+            const shareChoice = confirm(`${shareText}\n\nClick OK to share via WhatsApp, Cancel to copy message`);
+            
+            if (shareChoice) {
+                const whatsappURL = `https://wa.me/?text=${encodedMessage}`;
+                window.open(whatsappURL, '_blank');
+            } else {
+                navigator.clipboard.writeText(message).then(() => {
+                    alert('Emergency message copied to clipboard! Share it on all platforms.');
+                });
+            }
+        }
+
+        // Register availability for emergency donations
+        function registerAvailability() {
+            const message = `🩸 EMERGENCY DONOR REGISTRATION 🩸
+
+I'm registering myself as AVAILABLE for immediate emergency blood donations.
+
+DONOR INFORMATION:
+- Name: [Your Name]
+- Blood Type: [Your Blood Type]
+- Location: Coimbatore
+- Available: RIGHT NOW
+
+CONTACT ME FOR:
+✅ Emergency blood donations
+✅ Immediate response (within 30 mins)
+✅ Critical/urgent cases
+✅ Mass casualty events
+
+Please add me to your emergency donor list and contact me for any urgent blood requirements.
+
+I'm committed to saving lives through blood donation!
+
+Via BloodConnect Emergency Response`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const helplinePhone = '18002563911'; // Convert 1800-BLOOD-911 to numbers
+            const whatsappURL = `https://wa.me/91${helplinePhone}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            setTimeout(() => {
+                alert('Availability registered! You will be contacted for emergencies in your area.');
+            }, 500);
+        }
+
+        // Offer emergency transport
+        function offerTransport() {
+            const message = `🚗 EMERGENCY TRANSPORT VOLUNTEER 🚗
+
+I'm offering FREE emergency transportation services for blood donation activities.
+
+TRANSPORT SERVICES AVAILABLE:
+✅ Pick up donors and take to hospital
+✅ Transport blood units between locations
+✅ Emergency medical transport
+✅ Available 24/7 for critical cases
+
+VEHICLE DETAILS:
+- Vehicle Type: [Car/Bike/Auto]
+- Capacity: [Number of people]
+- Location: Coimbatore
+- Available: Immediately
+
+Please contact me for any emergency transport needs related to blood donation.
+
+Ready to help save lives!
+
+Via BloodConnect Emergency Response`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const helplinePhone = '18002563911';
+            const whatsappURL = `https://wa.me/91${helplinePhone}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Share all active emergencies
+        function shareAllEmergencies() {
+            const message = `🚨 MULTIPLE BLOOD EMERGENCIES - URGENT HELP NEEDED 🚨
+
+We have several critical blood emergencies happening RIGHT NOW in Coimbatore:
+
+1️⃣ CRITICAL: O- blood needed - Government Hospital
+   - Road accident victim, immediate need
+   - 4 units required urgently
+
+2️⃣ URGENT: B- blood needed - KMCH Hospital
+   - Surgery patient, cardiac operation
+   - 2 units needed within 2 hours
+
+3️⃣ MASS CASUALTY: ALL blood types - Red Cross Camp
+   - Bus accident, multiple casualties
+   - 20+ units needed immediately
+
+PLEASE HELP:
+- Donate if you match these blood types
+- Share with your network immediately
+- Contact emergency helpline: 1800-BLOOD-911
+
+Every minute counts! Lives are depending on us.
+
+#BloodConnect #EmergencyBloodDonation #SaveLives #Coimbatore`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Report new emergency
+        function reportEmergency() {
+            const message = `🚨 REPORTING NEW BLOOD EMERGENCY 🚨
+
+I need to report a new emergency blood requirement:
+
+EMERGENCY DETAILS:
+- Blood Type Needed: [Blood Type]
+- Hospital/Location: [Hospital Name & Address]
+- Patient Information: [Age, Gender, Condition]
+- Units Required: [Number of units]
+- Urgency Level: [Critical/Urgent/Routine]
+- Time Frame: [How soon needed]
+
+CONTACT INFORMATION:
+- Reporter Name: [Your Name]
+- Phone Number: [Your Phone]
+- Relation to Patient: [Doctor/Family/Friend]
+
+Please register this emergency immediately and alert nearby donors.
+
+This is a genuine emergency requiring immediate attention.
+
+Via BloodConnect Emergency Reporting`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const helplinePhone = '18002563911';
+            const whatsappURL = `https://wa.me/91${helplinePhone}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Get directions function
+        function getDirections(destination) {
+            const mapsURL = `https://www.google.com/maps/search/${encodeURIComponent(destination)}`;
+            window.open(mapsURL, '_blank');
+            
+            setTimeout(() => {
+                alert(`Directions opened to ${destination}. Navigate safely and quickly!`);
+            }, 500);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimestamp();
+            setInterval(updateTimestamp, 30000); // Update every 30 seconds
+        });
+
+        // Auto-refresh page every 2 minutes for new emergencies
+        setInterval(() => {
+            console.log('Checking for new emergency requests...');
+        }, 120000);
+    </script>
+</body>
+</html>
